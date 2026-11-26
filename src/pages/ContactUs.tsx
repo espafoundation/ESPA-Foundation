@@ -7,20 +7,25 @@ export default function ContactUs() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   return (
-    <div className="bg-white min-h-[50vh] flex flex-col items-center justify-center pt-24 pb-16 px-6">
+    <div className="bg-white min-h-[50vh] flex flex-col">
       <Helmet>
         <title>Contact Us | ESPA Foundation</title>
         <meta name="description" content="Contact the ESPA Foundation for inquiries, volunteering, or support." />
         <meta property="og:title" content="Contact Us | ESPA Foundation" />
       </Helmet>
-      
-      <div className="max-w-2xl w-full text-center">
-        <h1 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-[#003828] mb-6">Contact Us</h1>
-        <p className="font-sans text-xl font-normal text-[#003828]/70 leading-relaxed mb-12">
-          Have questions or want to get involved? We'd love to hear from you.
-        </p>
-        
-        <div className="bg-[#003828] p-8 rounded-3xl border border-[#003828]/10 text-left shadow-lg">
+
+      <section className="pt-16 md:pt-20 pb-8 px-6 bg-white">
+        <div className="max-w-2xl w-full mx-auto text-center">
+          <h1 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-[#8A302B] mb-6">Contact Us</h1>
+          <p className="font-sans text-xl font-normal text-[#8A302B]/70 leading-relaxed">
+            Have questions or want to get involved? We'd love to hear from you.
+          </p>
+        </div>
+      </section>
+
+      <section className="pt-4 pb-20 px-6 bg-white">
+        <div className="max-w-2xl w-full mx-auto">
+          <div className="bg-[#8A302B] p-8 rounded-3xl border border-[#8A302B]/10 text-left shadow-lg">
           <form className="flex flex-col gap-6" onSubmit={async (e) => {
             e.preventDefault();
             const form = e.currentTarget;
@@ -91,12 +96,13 @@ export default function ContactUs() {
                 />
               </div>
             ) : null}
-            <button type="submit" className="w-full bg-white text-[#003828] border border-white py-4 rounded-full font-bold hover:bg-[#003828] hover:text-white hover:border-[#003828] transition-all mt-2 cursor-pointer shadow-md">
+            <button type="submit" className="w-full bg-white text-[#8A302B] border border-white py-4 rounded-full font-bold hover:bg-[#8A302B] hover:text-white hover:border-[#8A302B] transition-all mt-2 cursor-pointer shadow-md">
               Send Message
             </button>
           </form>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

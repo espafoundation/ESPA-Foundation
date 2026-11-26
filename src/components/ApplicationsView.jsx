@@ -552,15 +552,15 @@ export default function ApplicationsView({
                 <div key={key} className={isLong ? 'md:col-span-2' : ''}>
                   <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">{humanizeField(key)}</label>
                   {isStatus ? (
-                    <select value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828]"><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select>
+                    <select value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]"><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select>
                   ) : isType ? (
-                    <select value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828]"><option value="volunteer">Volunteer</option><option value="ambassador">Ambassador</option><option value="partner">Partner</option></select>
+                    <select value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]"><option value="volunteer">Volunteer</option><option value="ambassador">Ambassador</option><option value="partner">Partner</option></select>
                   ) : isBoolean ? (
-                    <select value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#003828]"><option value="true">True</option><option value="false">False</option></select>
+                    <select value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#8A302B]"><option value="true">True</option><option value="false">False</option></select>
                   ) : isLong ? (
-                    <textarea value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} rows={key === 'languages' ? 5 : 4} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828] resize-y" />
+                    <textarea value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} rows={key === 'languages' ? 5 : 4} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] resize-y" />
                   ) : (
-                    <input type={key === 'email' ? 'email' : key === 'dob' ? 'date' : 'text'} value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828]" />
+                    <input type={key === 'email' ? 'email' : key === 'dob' ? 'date' : 'text'} value={value} onChange={e => setEditDraft(prev => ({ ...prev, [key]: e.target.value }))} className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl bg-white text-sm outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]" />
                   )}
                   {(Array.isArray(original) || (typeof original === 'object' && original !== null)) && <p className="text-[11px] text-stone-400 mt-1">Use valid JSON for structured data.</p>}
                 </div>
@@ -570,7 +570,7 @@ export default function ApplicationsView({
         </div>
         <div className="px-6 py-4 border-t border-stone-200 flex items-center justify-end gap-3 shrink-0">
           <button type="button" onClick={closeEditModal} className="px-5 py-2.5 rounded-full border border-stone-200 text-stone-700 text-sm font-semibold hover:bg-stone-50">Discard</button>
-          <button type="button" disabled={isSavingEdit} onClick={handleSaveApplication} className="px-5 py-2.5 rounded-full bg-[#003828] text-white text-sm font-semibold hover:bg-[#00281c] disabled:opacity-60 flex items-center gap-2"><Save size={16} />{isSavingEdit ? 'Saving...' : 'Save Changes'}</button>
+          <button type="button" disabled={isSavingEdit} onClick={handleSaveApplication} className="px-5 py-2.5 rounded-full bg-[#8A302B] text-white text-sm font-semibold hover:bg-[#00281c] disabled:opacity-60 flex items-center gap-2"><Save size={16} />{isSavingEdit ? 'Saving...' : 'Save Changes'}</button>
         </div>
       </div>
     </div>
@@ -594,7 +594,7 @@ export default function ApplicationsView({
           <div>
             <h1 
               onClick={handleBackToApplications}
-              className="text-3xl font-semibold text-black flex items-center gap-2 cursor-pointer hover:text-[#003828] transition-colors"
+              className="text-3xl font-semibold text-black flex items-center gap-2 cursor-pointer hover:text-[#8A302B] transition-colors"
               title="Click to return to Applications Hero page"
             >
               Applications
@@ -619,7 +619,7 @@ export default function ApplicationsView({
           <div className="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/80 shadow-2xs">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-stone-100">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-[#003828]/10 text-[#003828] flex items-center justify-center font-bold text-2xl uppercase border border-[#003828]/15 shrink-0">
+                <div className="w-16 h-16 rounded-2xl bg-[#8A302B]/10 text-[#8A302B] flex items-center justify-center font-bold text-2xl uppercase border border-[#8A302B]/15 shrink-0">
                   {selectedApp.name?.charAt(0) || 'A'}
                 </div>
                 <div>
@@ -631,7 +631,7 @@ export default function ApplicationsView({
                           if (showToast) showToast('Name copied to clipboard!', 'success');
                         }
                       }}
-                      className="text-2xl font-bold text-stone-900 cursor-pointer hover:text-[#003828] transition-colors"
+                      className="text-2xl font-bold text-stone-900 cursor-pointer hover:text-[#8A302B] transition-colors"
                       title="Click to copy name"
                     >
                       {selectedApp.name}
@@ -661,7 +661,7 @@ export default function ApplicationsView({
                     type="button"
                     disabled={isProcessingStatus}
                     onClick={() => handleUpdateStatus(selectedApp.id, 'Approved')}
-                    className="px-4 py-2.5 text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-xs bg-[#003828] text-white hover:bg-[#00281c] border border-[#003828] disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="px-4 py-2.5 text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-xs bg-[#8A302B] text-white hover:bg-[#00281c] border border-[#8A302B] disabled:opacity-60 disabled:cursor-not-allowed"
                     title="Approve Application"
                   >
                     <Check size={15} strokeWidth={2.5} />
@@ -713,7 +713,7 @@ export default function ApplicationsView({
               <CopyableDetail 
                 label="Email Address" 
                 value={selectedApp.email} 
-                displayValue={<span className="text-[#003828] hover:underline">{selectedApp.email}</span>}
+                displayValue={<span className="text-[#8A302B] hover:underline">{selectedApp.email}</span>}
                 showToast={showToast}
                 actionIcon={<ExternalLink size={12} />}
                 onActionClick={() => window.open(`mailto:${selectedApp.email}`, '_self')}
@@ -814,7 +814,7 @@ export default function ApplicationsView({
                   <CopyableDetail 
                     label="Official Website" 
                     value={selectedApp.website} 
-                    displayValue={<span className="text-[#003828] hover:underline inline-flex items-center gap-1">{selectedApp.website}</span>}
+                    displayValue={<span className="text-[#8A302B] hover:underline inline-flex items-center gap-1">{selectedApp.website}</span>}
                     showToast={showToast}
                     actionIcon={<ExternalLink size={12} />}
                     onActionClick={() => window.open(selectedApp.website, '_blank')}
@@ -864,7 +864,7 @@ export default function ApplicationsView({
                   <CopyableDetail 
                     label="Social Media / LinkedIn" 
                     value={selectedApp.social} 
-                    displayValue={<span className="text-[#003828] hover:underline inline-flex items-center gap-1">{selectedApp.social}</span>}
+                    displayValue={<span className="text-[#8A302B] hover:underline inline-flex items-center gap-1">{selectedApp.social}</span>}
                     showToast={showToast}
                     actionIcon={<ExternalLink size={12} />}
                     onActionClick={() => window.open(selectedApp.social, '_blank')}
@@ -894,7 +894,7 @@ export default function ApplicationsView({
                 <CopyableDetail 
                   label="Volunteering Target" 
                   value={selectedApp.volunteer_target || 'ESPA Foundation'} 
-                  displayValue={<span className="text-[#003828]">{selectedApp.volunteer_target || 'ESPA Foundation'}</span>}
+                  displayValue={<span className="text-[#8A302B]">{selectedApp.volunteer_target || 'ESPA Foundation'}</span>}
                   showToast={showToast}
                 />
                 {selectedApp.library_role && (
@@ -1010,7 +1010,7 @@ export default function ApplicationsView({
             placeholder="Search by name, email, organization, or focus..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 bg-white border border-stone-200/80 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828] transition-all text-sm shadow-sm"
+            className="w-full pl-11 pr-4 py-3 bg-white border border-stone-200/80 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] transition-all text-sm shadow-sm"
           />
         </div>
       </div>
@@ -1052,7 +1052,7 @@ export default function ApplicationsView({
                       onClick={() => handleOpenAppPage(app)}
                     >
                       <td className="w-[32%] px-6 py-4 text-left">
-                        <div className="font-semibold text-stone-900 text-sm group-hover:text-[#003828] transition-colors truncate">
+                        <div className="font-semibold text-stone-900 text-sm group-hover:text-[#8A302B] transition-colors truncate">
                           {app.name}
                         </div>
                       </td>
@@ -1070,7 +1070,7 @@ export default function ApplicationsView({
                       </td>
                       <td className="w-[22%] px-6 py-4 text-stone-600 text-sm text-left">
                         <span className="inline-block">
-                          {(app.created_at || app.date || app.dateAdded) ? new Date(app.created_at || app.date || app.dateAdded).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—'}
+                          {(app.created_at || app.date || app.dateAdded) ? new Date(app.created_at || app.date || app.dateAdded).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'N/A'}
                         </span>
                       </td>
                       <td className="w-[18%] px-6 py-4 text-center" onClick={(e) => e.stopPropagation()}>
@@ -1091,7 +1091,7 @@ export default function ApplicationsView({
                                 <X size={18} strokeWidth={2.5} />
                               </button>
                           </>
-                          <button onClick={() => openEditModal(app)} className="p-2 text-stone-400 hover:text-[#003828] hover:bg-[#003828]/10 rounded-full transition-colors cursor-pointer" title="Edit entire application"><Edit size={18} /></button>
+                          <button onClick={() => openEditModal(app)} className="p-2 text-stone-400 hover:text-[#8A302B] hover:bg-[#8A302B]/10 rounded-full transition-colors cursor-pointer" title="Edit entire application"><Edit size={18} /></button>
                           <button onClick={() => handleDeleteApplication(app)} className="p-2 text-stone-400 hover:text-rose-700 hover:bg-rose-50 rounded-full transition-colors cursor-pointer" title="Delete application"><Trash2 size={18} /></button>
                         </div>
                       </td>

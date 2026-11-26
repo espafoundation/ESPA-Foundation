@@ -77,7 +77,7 @@ export default async function handler(req, res) {
       from: `"${senderTitle}" <${process.env.EMAIL_USER || 'foundationespa@gmail.com'}>`,
       to: normalizedEmail,
       subject,
-      text: `Your ESPA verification code is: ${otp}\n\nThis verification code will expire in 10 minutes.\n\nIf you did not initiate this request, you can safely ignore this email.\n\nESPA Foundation\nFrom Exclusion to Education`,
+      text: `Your ESPA verification code is: ${otp}\n\nThis verification code will expire in 10 minutes.\n\nIf you did not initiate this request, you can safely ignore this email.\n\nESPA Foundation\nHERITAGE TO OPPORTUNITIES`,
     });
 
     const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';

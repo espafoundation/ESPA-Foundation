@@ -15,6 +15,7 @@ import {
 import SearchableDropdown, { DropdownOption } from '../components/SearchableDropdown';
 import PhoneCountryInput from '../components/PhoneCountryInput';
 import { RECAPTCHA_SITE_KEY } from '../config/recaptcha';
+import TealBorderDivider from '../components/TealBorderDivider';
 
 const STORAGE_KEY = 'espa_ambassador_form_draft';
 
@@ -469,7 +470,7 @@ export default function Ambassador() {
   };
 
   return (
-    <div className="bg-[#FAF9F5] min-h-screen py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#FAF9F5] min-h-screen">
       <Helmet>
         <title>Become an Ambassador | ESPA Foundation</title>
         <meta name="description" content="Represent ESPA Foundation as a Youth or Community Ambassador. Lead initiatives, build networks, and champion educational equity." />
@@ -477,42 +478,49 @@ export default function Ambassador() {
         <meta property="og:description" content="Represent ESPA Foundation as a Youth or Community Ambassador. Lead initiatives, build networks, and champion educational equity." />
       </Helmet>
 
-      <div className="max-w-5xl mx-auto">
-        {/* Navigation Breadcrumb */}
-        <div className="mb-8">
-          <button 
-            type="button"
-            onClick={handleBack}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#003828] hover:text-[#003828]/70 transition-colors cursor-pointer"
-          >
-            <ArrowLeft size={16} />
-            Back
-          </button>
-        </div>
+      <section className="bg-white py-10 md:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          {/* Navigation Breadcrumb */}
+          <div className="mb-6">
+            <button 
+              type="button"
+              onClick={handleBack}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#8A302B] hover:text-[#8A302B]/70 transition-colors cursor-pointer"
+            >
+              <ArrowLeft size={16} />
+              Back
+            </button>
+          </div>
 
-        {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#003828] mb-4">
-            Become an Ambassador
-          </h1>
-          <p className="font-sans text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto text-center">
-            <span className="block">Represent ESPA Foundation as a Youth or Community Ambassador.</span>
-            <span className="block">Lead initiatives, build networks, and champion educational equity.</span>
-          </p>
+          {/* Page Header */}
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#8A302B] mb-4">
+              Become an Ambassador
+            </h1>
+            <p className="font-sans text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto text-center">
+              <span className="block">Represent ESPA Foundation as a Youth or Community Ambassador.</span>
+              <span className="block">Lead initiatives, build networks, and champion educational equity.</span>
+            </p>
+          </div>
         </div>
+      </section>
 
-        {/* Form or Confirmation Card */}
-        <div className="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-6 sm:p-10 md:p-12">
+      <TealBorderDivider />
+
+      <section className="py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          {/* Form or Confirmation Card */}
+          <div className="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-6 sm:p-10 md:p-12">
           {isSubmitted ? (
             <div className="text-center py-12 px-4 max-w-lg mx-auto animate-in fade-in zoom-in-95 duration-200">
-              <div className="w-20 h-20 bg-[#003828]/10 text-[#003828] rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle2 size={44} className="text-[#003828]" />
+              <div className="w-20 h-20 bg-[#8A302B]/10 text-[#8A302B] rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle2 size={44} className="text-[#8A302B]" />
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-stone-900 mb-3">
                 Thank you for your application!
               </h2>
               <p className="text-stone-600 mb-2 leading-relaxed">
-                Thank you, <span className="font-semibold text-stone-900">{candidateFullName || 'Applicant'}</span>, for stepping forward to lead with <span className="font-semibold text-[#003828]">ESPA Foundation</span>.
+                Thank you, <span className="font-semibold text-stone-900">{candidateFullName || 'Applicant'}</span>, for stepping forward to lead with <span className="font-semibold text-[#8A302B]">ESPA Foundation</span>.
               </p>
               <p className="text-sm text-stone-500 mb-8 leading-relaxed">
                 Our outreach leadership committee will review your profile and reach out via <span className="font-medium text-stone-800">{formData.email}</span> to schedule an introductory interview and onboarding briefing.
@@ -521,7 +529,7 @@ export default function Ambassador() {
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="bg-[#003828] text-white border border-[#003828] px-8 py-3.5 rounded-full font-bold text-sm hover:bg-white hover:text-[#003828] hover:border-[#003828] transition-all text-center inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  className="bg-[#8A302B] text-white border border-[#8A302B] px-8 py-3.5 rounded-full font-bold text-sm hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] transition-all text-center inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <ArrowLeft size={16} />
                   Return to Home
@@ -565,7 +573,7 @@ export default function Ambassador() {
             <form onSubmit={handleSubmit} noValidate className="space-y-8">
               {/* Section 1: Personal Information */}
               <div className="space-y-4">
-                <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider">
+                <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider">
                   Personal Information<span className="text-red-500">*</span>
                 </h3>
 
@@ -587,7 +595,7 @@ export default function Ambassador() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('full_name')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('full_name') && (
@@ -614,7 +622,7 @@ export default function Ambassador() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('email')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('email') && (
@@ -675,13 +683,13 @@ export default function Ambassador() {
                         className={`w-full pl-4 pr-11 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                           shouldShowError('password')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#003828] transition-colors p-0.5 cursor-pointer flex items-center justify-center focus:outline-none"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#8A302B] transition-colors p-0.5 cursor-pointer flex items-center justify-center focus:outline-none"
                         title={showPassword ? 'Hide password' : 'Show password'}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
@@ -712,13 +720,13 @@ export default function Ambassador() {
                         className={`w-full pl-4 pr-11 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                           shouldShowError('confirm_password')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#003828] transition-colors p-0.5 cursor-pointer flex items-center justify-center focus:outline-none"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#8A302B] transition-colors p-0.5 cursor-pointer flex items-center justify-center focus:outline-none"
                         title={showConfirmPassword ? 'Hide password' : 'Show password'}
                         aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                       >
@@ -747,7 +755,7 @@ export default function Ambassador() {
                         className={`w-full pl-4 pr-11 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs focus:outline-none appearance-none cursor-pointer ${
                           shouldShowError('gender')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       >
                         <option value="" disabled>Select Your Gender</option>
@@ -783,7 +791,7 @@ export default function Ambassador() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('dob')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('dob') && (
@@ -850,7 +858,7 @@ export default function Ambassador() {
                         className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none disabled:bg-stone-50 disabled:text-stone-400 ${
                           shouldShowError('city')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                     )}
@@ -881,7 +889,7 @@ export default function Ambassador() {
                         className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                           shouldShowError('city')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                       {shouldShowError('city') && (
@@ -896,7 +904,7 @@ export default function Ambassador() {
 
               {/* Section 2: Academic & Institutional Details */}
               <div className="space-y-4 pt-4 border-t border-stone-100">
-                <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider">
+                <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider">
                   Academic & Institutional Details<span className="text-red-500">*</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -917,7 +925,7 @@ export default function Ambassador() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('institution')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('institution') && (
@@ -944,7 +952,7 @@ export default function Ambassador() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('department_or_major')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('department_or_major') && (
@@ -964,7 +972,7 @@ export default function Ambassador() {
                         name="current_status"
                         value={formData.current_status}
                         onChange={handleChange}
-                        className="w-full pl-4 pr-11 py-3.5 bg-white border border-stone-200 rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828] appearance-none cursor-pointer"
+                        className="w-full pl-4 pr-11 py-3.5 bg-white border border-stone-200 rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] appearance-none cursor-pointer"
                       >
                         <option value="">Select Your Current Status</option>
                         <option value="Undergraduate Student">Undergraduate Student</option>
@@ -997,7 +1005,7 @@ export default function Ambassador() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('social')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('social') && (
@@ -1011,7 +1019,7 @@ export default function Ambassador() {
 
               {/* Section 3: Mission & Leadership Experience */}
               <div className="space-y-4 pt-4 border-t border-stone-100">
-                <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider">
+                <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider">
                   Mission & Leadership Experience<span className="text-red-500">*</span>
                 </h3>
 
@@ -1030,7 +1038,7 @@ export default function Ambassador() {
                     className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none resize-none ${
                       shouldShowError('motivation')
                         ? 'border-red-500 ring-1 ring-red-500'
-                        : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                        : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                     }`}
                   />
                   {shouldShowError('motivation') && (
@@ -1050,7 +1058,7 @@ export default function Ambassador() {
                     onChange={handleChange}
                     rows={3}
                     placeholder="Enter Your Leadership and Community Experience (Optional)"
-                    className="w-full px-4 py-3.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828] text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 resize-none"
+                    className="w-full px-4 py-3.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 resize-none"
                   />
                 </div>
               </div>
@@ -1079,7 +1087,7 @@ export default function Ambassador() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#003828] text-white border border-[#003828] px-8 py-3.5 rounded-full font-bold text-sm tracking-wide hover:bg-white hover:text-[#003828] hover:border-[#003828] disabled:opacity-50 transition-all flex items-center gap-2 shadow-sm active:scale-98 cursor-pointer"
+                  className="bg-[#8A302B] text-white border border-[#8A302B] px-8 py-3.5 rounded-full font-bold text-sm tracking-wide hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] disabled:opacity-50 transition-all flex items-center gap-2 shadow-sm active:scale-98 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -1096,8 +1104,9 @@ export default function Ambassador() {
               </div>
             </form>
           )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

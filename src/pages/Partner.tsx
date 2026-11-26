@@ -13,6 +13,7 @@ import {
 import SearchableDropdown, { DropdownOption } from '../components/SearchableDropdown';
 import PhoneCountryInput from '../components/PhoneCountryInput';
 import { RECAPTCHA_SITE_KEY } from '../config/recaptcha';
+import TealBorderDivider from '../components/TealBorderDivider';
 
 const STORAGE_KEY = 'espa_partner_form_draft';
 
@@ -509,7 +510,7 @@ export default function Partner() {
   };
 
   return (
-    <div className="bg-[#FAF9F5] min-h-screen py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#FAF9F5] min-h-screen">
       <Helmet>
         <title>Become a Partner | ESPA Foundation</title>
         <meta name="description" content="Collaborate with ESPA Foundation to expand educational access, donate technological equipment, and drive measurable social impact." />
@@ -517,42 +518,49 @@ export default function Partner() {
         <meta property="og:description" content="Collaborate with ESPA Foundation to expand educational access, donate technological equipment, and drive measurable social impact." />
       </Helmet>
 
-      <div className="max-w-5xl mx-auto">
-        {/* Navigation Breadcrumb */}
-        <div className="mb-8">
-          <button 
-            type="button"
-            onClick={handleBack}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#003828] hover:text-[#003828]/70 transition-colors cursor-pointer"
-          >
-            <ArrowLeft size={16} />
-            Back
-          </button>
-        </div>
+      <section className="bg-white py-10 md:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          {/* Navigation Breadcrumb */}
+          <div className="mb-6">
+            <button 
+              type="button"
+              onClick={handleBack}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#8A302B] hover:text-[#8A302B]/70 transition-colors cursor-pointer"
+            >
+              <ArrowLeft size={16} />
+              Back
+            </button>
+          </div>
 
-        {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#003828] mb-4">
-            Become a Partner
-          </h1>
-          <p className="font-sans text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto text-center">
-            <span className="block">Collaborate with ESPA Foundation to expand educational equity,</span>
-            <span className="block">donate technology, and drive measurable social impact.</span>
-          </p>
+          {/* Page Header */}
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#8A302B] mb-4">
+              Become a Partner
+            </h1>
+            <p className="font-sans text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto text-center">
+              <span className="block">Collaborate with ESPA Foundation to expand educational equity,</span>
+              <span className="block">donate technology, and drive measurable social impact.</span>
+            </p>
+          </div>
         </div>
+      </section>
 
-        {/* Form or Confirmation Card */}
-        <div className="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-6 sm:p-10 md:p-12">
+      <TealBorderDivider />
+
+      <section className="py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          {/* Form or Confirmation Card */}
+          <div className="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-6 sm:p-10 md:p-12">
           {isSubmitted ? (
             <div className="text-center py-12 px-4 max-w-lg mx-auto animate-in fade-in zoom-in-95 duration-200">
-              <div className="w-20 h-20 bg-[#003828]/10 text-[#003828] rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle2 size={44} className="text-[#003828]" />
+              <div className="w-20 h-20 bg-[#8A302B]/10 text-[#8A302B] rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle2 size={44} className="text-[#8A302B]" />
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-stone-900 mb-3">
                 Thank you for your proposal!
               </h2>
               <p className="text-stone-600 mb-2 leading-relaxed">
-                Thank you, <span className="font-semibold text-stone-900">{representativeFullName || 'Representative'}</span>, and the leadership at <span className="font-semibold text-[#003828]">{formData.organization}</span>.
+                Thank you, <span className="font-semibold text-stone-900">{representativeFullName || 'Representative'}</span>, and the leadership at <span className="font-semibold text-[#8A302B]">{formData.organization}</span>.
               </p>
               <p className="text-sm text-stone-500 mb-8 leading-relaxed">
                 Our strategic partnerships director will review your proposal and initiate contact at <span className="font-medium text-stone-800">{formData.email}</span> within 2 business days to schedule an exploratory discussion.
@@ -561,7 +569,7 @@ export default function Partner() {
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="bg-[#003828] text-white border border-[#003828] px-8 py-3.5 rounded-full font-bold text-sm hover:bg-white hover:text-[#003828] hover:border-[#003828] transition-all text-center inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  className="bg-[#8A302B] text-white border border-[#8A302B] px-8 py-3.5 rounded-full font-bold text-sm hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] transition-all text-center inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <ArrowLeft size={16} />
                   Return to Home
@@ -603,7 +611,7 @@ export default function Partner() {
             <form onSubmit={handleSubmit} noValidate className="space-y-8">
               {/* Section 1: Personal Information */}
               <div className="space-y-4">
-                <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider">
+                <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider">
                   Personal Information<span className="text-red-500">*</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -624,7 +632,7 @@ export default function Partner() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('full_name')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('full_name') && (
@@ -651,7 +659,7 @@ export default function Partner() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('designation')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('designation') && (
@@ -695,7 +703,7 @@ export default function Partner() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('email')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('email') && (
@@ -761,7 +769,7 @@ export default function Partner() {
                         className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none disabled:bg-stone-50 disabled:text-stone-400 ${
                           shouldShowError('city')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                     )}
@@ -791,7 +799,7 @@ export default function Partner() {
                         className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                           shouldShowError('city')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                       {shouldShowError('city') && (
@@ -806,7 +814,7 @@ export default function Partner() {
 
               {/* Section 2: Organization Details */}
               <div className="space-y-4 pt-4 border-t border-stone-100">
-                <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider">
+                <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider">
                   Organization Details<span className="text-red-500">*</span>
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -827,7 +835,7 @@ export default function Partner() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('organization')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('organization') && (
@@ -848,7 +856,7 @@ export default function Partner() {
                       value={formData.website}
                       onChange={handleChange}
                       placeholder="Enter Your Website or Corporate Profile"
-                      className="w-full px-4 py-3.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828] text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400"
+                      className="w-full px-4 py-3.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400"
                     />
                   </div>
 
@@ -908,7 +916,7 @@ export default function Partner() {
                         className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none disabled:bg-stone-50 disabled:text-stone-400 ${
                           shouldShowError('org_city')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                     )}
@@ -938,7 +946,7 @@ export default function Partner() {
                         className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                           shouldShowError('org_city')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                       {shouldShowError('org_city') && (
@@ -964,7 +972,7 @@ export default function Partner() {
                         className={`w-full pl-4 pr-11 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs focus:outline-none appearance-none cursor-pointer ${
                           shouldShowError('partnership_type')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       >
                         <option value="" disabled>Select Partnership Category</option>
@@ -991,7 +999,7 @@ export default function Partner() {
 
               {/* Section 3: Partnership Proposal & Scope */}
               <div className="space-y-4 pt-4 border-t border-stone-100">
-                <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider">
+                <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider">
                   Partnership Proposal & Scope<span className="text-red-500">*</span>
                 </h3>
 
@@ -1010,7 +1018,7 @@ export default function Partner() {
                     className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none resize-none ${
                       shouldShowError('proposal')
                         ? 'border-red-500 ring-1 ring-red-500'
-                        : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                        : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                     }`}
                   />
                   {shouldShowError('proposal') && (
@@ -1030,7 +1038,7 @@ export default function Partner() {
                     onChange={handleChange}
                     rows={3}
                     placeholder="Enter Estimated Timeline, Target Locations, or In-Kind Resources (Optional)"
-                    className="w-full px-4 py-3.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828] text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 resize-none"
+                    className="w-full px-4 py-3.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 resize-none"
                   />
                 </div>
               </div>
@@ -1059,7 +1067,7 @@ export default function Partner() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#003828] text-white border border-[#003828] px-8 py-3.5 rounded-full font-bold text-sm tracking-wide hover:bg-white hover:text-[#003828] hover:border-[#003828] disabled:opacity-50 transition-all flex items-center gap-2 shadow-sm active:scale-98 cursor-pointer"
+                  className="bg-[#8A302B] text-white border border-[#8A302B] px-8 py-3.5 rounded-full font-bold text-sm tracking-wide hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] disabled:opacity-50 transition-all flex items-center gap-2 shadow-sm active:scale-98 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -1076,8 +1084,9 @@ export default function Partner() {
               </div>
             </form>
           )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

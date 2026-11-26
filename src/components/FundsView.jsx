@@ -326,27 +326,27 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1.5">Donor Name</label>
-                    <input type="text" required value={donorName} onChange={e => handleDonorNameChange(e.target.value)} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828]" placeholder="Name of donor" />
+                    <input type="text" required value={donorName} onChange={e => handleDonorNameChange(e.target.value)} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]" placeholder="Name of donor" />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1.5">Donor Email (Optional)</label>
-                    <input type="email" value={donorEmail} onChange={e => setDonorEmail(e.target.value)} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828]" placeholder="donor@example.com" />
+                    <input type="email" value={donorEmail} onChange={e => setDonorEmail(e.target.value)} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]" placeholder="donor@example.com" />
                   </div>
                 </div>
                 <div className="flex gap-4">
                     <div className="flex-1">
                       <label className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1.5">Amount (PKR)</label>
-                      <input type="number" min="0" value={amountPKR} onChange={e => { setAmountPKR(e.target.value); if(!amountUSD && e.target.value) setAmountUSD((Number(e.target.value)/278).toFixed(2)) }} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828]" placeholder="0.00" />
+                      <input type="number" min="0" value={amountPKR} onChange={e => { setAmountPKR(e.target.value); if(!amountUSD && e.target.value) setAmountUSD((Number(e.target.value)/278).toFixed(2)) }} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]" placeholder="0.00" />
                     </div>
                     <div className="flex-1">
                       <label className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1.5">Amount (USD)</label>
-                      <input type="number" min="0" value={amountUSD} onChange={e => { setAmountUSD(e.target.value); if(!amountPKR && e.target.value) setAmountPKR((Number(e.target.value)*278).toFixed(0)) }} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828]" placeholder="0.00" />
+                      <input type="number" min="0" value={amountUSD} onChange={e => { setAmountUSD(e.target.value); if(!amountPKR && e.target.value) setAmountPKR((Number(e.target.value)*278).toFixed(0)) }} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]" placeholder="0.00" />
                     </div>
                 </div>
                 <div className="text-xs text-stone-500 flex justify-end">Available: Rs {(funds?.pkr || 0).toLocaleString()} | $ {(funds?.usd || 0).toLocaleString()}</div>
                 <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-stone-100">
                   <button type="button" onClick={handleSaveAddDraft} className="px-5 py-2 rounded-full text-sm font-semibold text-stone-600 bg-stone-100 hover:bg-stone-200 transition-colors cursor-pointer">Save Draft</button>
-                  <button type="submit" className="px-5 py-2 rounded-full text-sm font-semibold text-white bg-[#003828] border border-[#003828] hover:bg-white hover:text-[#003828] hover:border-[#003828] transition-colors cursor-pointer">Add Donation</button>
+                  <button type="submit" className="px-5 py-2 rounded-full text-sm font-semibold text-white bg-[#8A302B] border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] transition-colors cursor-pointer">Add Donation</button>
                 </div>
 
                 </form>
@@ -355,16 +355,16 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
 
                 <div>
                   <label className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1.5">Allocation Reason / Destination</label>
-                  <input type="text" required value={allocationReason} onChange={e => setAllocationReason(e.target.value)} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828]" placeholder="Where are these funds going?" />
+                  <input type="text" required value={allocationReason} onChange={e => setAllocationReason(e.target.value)} className="w-full px-3 py-2 border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]" placeholder="Where are these funds going?" />
                 </div>
                 <div className="flex gap-4">
                     <div className="flex-1">
                       <label className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1.5">Amount (PKR)</label>
-                      <input type="number" min="0" value={amountPKR} onChange={e => { setAmountPKR(e.target.value); setIsInsufficientFunds(false); if(!amountUSD && e.target.value) setAmountUSD((Number(e.target.value)/278).toFixed(2)) }} className={`w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-1 transition-colors ${Number(amountPKR) > funds.pkr ? "border-red-500 focus:border-red-500 focus:ring-red-500 text-red-600" : "border-stone-200 focus:border-[#003828] focus:ring-[#003828]"}`} placeholder="0.00" />
+                      <input type="number" min="0" value={amountPKR} onChange={e => { setAmountPKR(e.target.value); setIsInsufficientFunds(false); if(!amountUSD && e.target.value) setAmountUSD((Number(e.target.value)/278).toFixed(2)) }} className={`w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-1 transition-colors ${Number(amountPKR) > funds.pkr ? "border-red-500 focus:border-red-500 focus:ring-red-500 text-red-600" : "border-stone-200 focus:border-[#8A302B] focus:ring-[#8A302B]"}`} placeholder="0.00" />
                     </div>
                     <div className="flex-1">
                       <label className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1.5">Amount (USD)</label>
-                      <input type="number" min="0" value={amountUSD} onChange={e => { setAmountUSD(e.target.value); setIsInsufficientFunds(false); if(!amountPKR && e.target.value) setAmountPKR((Number(e.target.value)*278).toFixed(0)) }} className={`w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-1 transition-colors ${Number(amountUSD) > funds.usd ? "border-red-500 focus:border-red-500 focus:ring-red-500 text-red-600" : "border-stone-200 focus:border-[#003828] focus:ring-[#003828]"}`} placeholder="0.00" />
+                      <input type="number" min="0" value={amountUSD} onChange={e => { setAmountUSD(e.target.value); setIsInsufficientFunds(false); if(!amountPKR && e.target.value) setAmountPKR((Number(e.target.value)*278).toFixed(0)) }} className={`w-full px-3 py-2 border rounded-xl focus:outline-none focus:ring-1 transition-colors ${Number(amountUSD) > funds.usd ? "border-red-500 focus:border-red-500 focus:ring-red-500 text-red-600" : "border-stone-200 focus:border-[#8A302B] focus:ring-[#8A302B]"}`} placeholder="0.00" />
                     </div>
                 </div>
                 <div className="text-xs text-stone-500 flex flex-col items-end gap-1">
@@ -373,7 +373,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                 </div>
                 <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-stone-100">
                   <button type="button" onClick={handleSaveAllocateDraft} className="px-5 py-2 rounded-full text-sm font-semibold text-stone-600 bg-stone-100 hover:bg-stone-200 transition-colors cursor-pointer">Save Draft</button>
-                  <button type="submit" className="px-5 py-2 rounded-full text-sm font-semibold text-white bg-[#003828] border border-[#003828] hover:bg-white hover:text-[#003828] hover:border-[#003828] transition-colors cursor-pointer">Allocate Funds</button>
+                  <button type="submit" className="px-5 py-2 rounded-full text-sm font-semibold text-white bg-[#8A302B] border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] transition-colors cursor-pointer">Allocate Funds</button>
                 </div>
 
                 </form>
@@ -417,7 +417,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
         <div className="flex flex-wrap items-center gap-2.5">
           <button 
             onClick={() => { setIsAdding(true); setAmountPKR(''); setAmountUSD(''); setDonorEmail(''); setIsInsufficientFunds(false); }}
-            className="px-5 py-2.5 bg-[#003828] text-white rounded-full text-sm font-medium tracking-wide border border-[#003828] hover:bg-white hover:text-[#003828] hover:border-[#003828] transition-colors flex items-center gap-2 cursor-pointer shadow-sm"
+            className="px-5 py-2.5 bg-[#8A302B] text-white rounded-full text-sm font-medium tracking-wide border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] transition-colors flex items-center gap-2 cursor-pointer shadow-sm"
           >
             <ArrowDownRight size={16} /> Add Funds
           </button>
@@ -437,7 +437,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
           placeholder="Search funds, donors, or allocations..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-11 pr-4 py-3 bg-white border border-stone-200/80 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828] transition-all text-sm shadow-sm"
+          className="w-full pl-11 pr-4 py-3 bg-white border border-stone-200/80 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] transition-all text-sm shadow-sm"
         />
       </div>
 
@@ -465,7 +465,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                         <button
                           type="button"
                           onClick={() => handleUserClick(tx)}
-                          className="font-semibold text-stone-900 text-sm hover:text-[#003828] hover:underline transition-colors text-left cursor-pointer truncate block"
+                          className="font-semibold text-stone-900 text-sm hover:text-[#8A302B] hover:underline transition-colors text-left cursor-pointer truncate block"
                           title="View user details"
                         >
                           {titleText}
@@ -484,7 +484,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                         </div>
                       </td>
                       <td className="w-[28%] px-6 py-4 text-stone-600 text-sm text-left">
-                        <span className="truncate block">{donorMail || '—'}</span>
+                        <span className="truncate block">{donorMail || 'N/A'}</span>
                       </td>
                       <td className="w-[22%] px-6 py-4 text-stone-600 text-sm text-left">
                         <span className="inline-block">{tx.date ? new Date(tx.date).toLocaleDateString() : 'Recent'}</span>
@@ -493,7 +493,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                         <div className="flex items-center justify-center">
                           <button 
                             onClick={() => handleStartEditTx(tx)}
-                            className="p-2 text-stone-400 hover:text-[#003828] hover:bg-[#003828]/10 rounded-full transition-colors cursor-pointer"
+                            className="p-2 text-stone-400 hover:text-[#8A302B] hover:bg-[#8A302B]/10 rounded-full transition-colors cursor-pointer"
                             title="Edit Fund"
                           >
                             <Edit size={18} />
@@ -544,7 +544,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                       type="text"
                       value={editFormData.nameOrReason}
                       onChange={(e) => setEditFormData({ ...editFormData, nameOrReason: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#003828] focus:bg-white transition-all font-medium text-stone-900"
+                      className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#8A302B] focus:bg-white transition-all font-medium text-stone-900"
                       placeholder="Enter name or reason"
                     />
                   </div>
@@ -557,7 +557,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                       type="email"
                       value={editFormData.donorEmail}
                       onChange={(e) => setEditFormData({ ...editFormData, donorEmail: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#003828] focus:bg-white transition-all font-medium text-stone-900"
+                      className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#8A302B] focus:bg-white transition-all font-medium text-stone-900"
                       placeholder="Enter email address"
                     />
                   </div>
@@ -572,7 +572,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                       type="number"
                       value={editFormData.amountPKR}
                       onChange={(e) => setEditFormData({ ...editFormData, amountPKR: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#003828] focus:bg-white transition-all font-medium text-stone-900"
+                      className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#8A302B] focus:bg-white transition-all font-medium text-stone-900"
                       placeholder="Rs"
                     />
                   </div>
@@ -584,7 +584,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                       type="number"
                       value={editFormData.amountUSD}
                       onChange={(e) => setEditFormData({ ...editFormData, amountUSD: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#003828] focus:bg-white transition-all font-medium text-stone-900"
+                      className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#8A302B] focus:bg-white transition-all font-medium text-stone-900"
                       placeholder="$"
                     />
                   </div>
@@ -598,7 +598,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                     type="date"
                     value={editFormData.date}
                     onChange={(e) => setEditFormData({ ...editFormData, date: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#003828] focus:bg-white transition-all font-medium text-stone-900"
+                    className="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#8A302B] focus:bg-white transition-all font-medium text-stone-900"
                   />
                 </div>
 
@@ -621,7 +621,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                     <button
                       type="button"
                       onClick={handleSaveEditTx}
-                      className="px-5 py-2 bg-[#003828] text-white rounded-full text-xs font-semibold hover:bg-[#00281c] flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+                      className="px-5 py-2 bg-[#8A302B] text-white rounded-full text-xs font-semibold hover:bg-[#00281c] flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
                     >
                       <Save size={15} /> Save Changes
                     </button>
@@ -664,7 +664,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                       Contact Email
                     </span>
                     <span className="font-semibold text-stone-900 text-sm mt-0.5 block truncate">
-                      {selectedTx.donorEmail || (users?.find(u => u.name?.toLowerCase() === (selectedTx.donorName || '').toLowerCase())?.email) || '—'}
+                      {selectedTx.donorEmail || (users?.find(u => u.name?.toLowerCase() === (selectedTx.donorName || '').toLowerCase())?.email) || 'N/A'}
                     </span>
                   </div>
 
@@ -698,7 +698,7 @@ export default function FundsView({ funds, setFunds, users = [], addLog, showToa
                   <button
                     type="button"
                     onClick={() => handleStartEditTx(selectedTx)}
-                    className="px-4 py-2 bg-[#003828] text-white rounded-full text-xs font-semibold hover:bg-[#00281c] flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+                    className="px-4 py-2 bg-[#8A302B] text-white rounded-full text-xs font-semibold hover:bg-[#00281c] flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
                   >
                     <Edit size={14} /> Edit Transaction
                   </button>

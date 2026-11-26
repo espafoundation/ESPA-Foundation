@@ -86,7 +86,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
           <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
             <div className="flex justify-between items-center text-stone-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Service Hours</span>
-              <Clock size={18} className="text-[#003828]" />
+              <Clock size={18} className="text-[#8A302B]" />
             </div>
             <div className="text-3xl font-extrabold text-stone-900">13.5 <span className="text-xs font-semibold text-stone-400">hrs</span></div>
             <span className="text-[11px] text-emerald-700 font-bold mt-1 inline-block">100% Verified Log</span>
@@ -95,7 +95,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
           <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
             <div className="flex justify-between items-center text-stone-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Initiatives</span>
-              <HeartHandshake size={18} className="text-[#003828]" />
+              <HeartHandshake size={18} className="text-[#8A302B]" />
             </div>
             <div className="text-3xl font-extrabold text-stone-900">3 <span className="text-xs font-semibold text-stone-400">active</span></div>
             <span className="text-[11px] text-stone-500 font-medium mt-1 inline-block">Digital Libraries & Relief</span>
@@ -104,7 +104,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
           <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
             <div className="flex justify-between items-center text-stone-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Certificate Status</span>
-              <Award size={18} className="text-[#003828]" />
+              <Award size={18} className="text-[#8A302B]" />
             </div>
             <div className="text-base font-bold text-emerald-700">Eligible (Bronze)</div>
             <span className="text-[11px] text-stone-500 font-medium mt-1 inline-block">10+ Verified Service Hours</span>
@@ -113,7 +113,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
           <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
             <div className="flex justify-between items-center text-stone-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-stone-500">ID Verification</span>
-              <Shield size={18} className="text-[#003828]" />
+              <Shield size={18} className="text-[#8A302B]" />
             </div>
             <div className="text-sm font-mono font-bold text-stone-900">{currentUser?.id || 'VOL-2026'}</div>
             <span className="text-[11px] text-emerald-600 font-semibold mt-1 inline-block">Verified ESPA Volunteer</span>
@@ -136,7 +136,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
                   </div>
                   <p className="text-xs text-stone-600">Assist students with digital reading tablets and STEM book loans.</p>
                 </div>
-                <span className="text-xs font-bold text-[#003828] bg-white px-3 py-1.5 rounded-xl border border-stone-200 shrink-0">
+                <span className="text-xs font-bold text-[#8A302B] bg-white px-3 py-1.5 rounded-xl border border-stone-200 shrink-0">
                   4 hrs / week
                 </span>
               </div>
@@ -149,7 +149,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
                   </div>
                   <p className="text-xs text-stone-600">Mobilizing second-hand textbooks and academic journals for rural centers.</p>
                 </div>
-                <span className="text-xs font-bold text-[#003828] bg-white px-3 py-1.5 rounded-xl border border-stone-200 shrink-0">
+                <span className="text-xs font-bold text-[#8A302B] bg-white px-3 py-1.5 rounded-xl border border-stone-200 shrink-0">
                   Weekend Drives
                 </span>
               </div>
@@ -157,28 +157,28 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
           </div>
 
           {/* Volunteer Guidelines Card */}
-          <div className="bg-[#003828]/5 rounded-3xl p-6 border border-[#003828]/15 flex flex-col justify-between">
+          <div className="bg-[#8A302B]/5 rounded-3xl p-6 border border-[#8A302B]/15 flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#003828] text-white flex items-center justify-center mb-4 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#8A302B] text-white flex items-center justify-center mb-4 shadow-sm">
                 <HeartHandshake size={24} />
               </div>
-              <h3 className="font-bold text-[#003828] text-lg">Volunteer Guidelines</h3>
+              <h3 className="font-bold text-[#8A302B] text-lg">Volunteer Guidelines</h3>
               <div className="mt-4 space-y-3">
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Always display your official NGO badge during on-site field visits.</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Submit deployment hours within 48 hours of field session completion.</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Report any community emergencies to field coordinators immediately.</span>
                 </div>
               </div>
             </div>
-            <div className="mt-6 pt-4 border-t border-[#003828]/10 text-xs font-bold text-[#003828] flex items-center gap-1.5">
+            <div className="mt-6 pt-4 border-t border-[#8A302B]/10 text-xs font-bold text-[#8A302B] flex items-center gap-1.5">
               <span>Emergency Support:</span>
               <a href="mailto:volunteer@espafoundation.social" className="hover:underline font-normal text-stone-600">volunteer@espafoundation.social</a>
             </div>
@@ -239,7 +239,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
             <div className="text-base font-mono font-bold text-stone-900 truncate">
               ESPA-AMB-{currentUser?.name?.slice(0, 3).toUpperCase() || 'PAK'}
             </div>
-            <span className="text-[11px] text-[#003828] font-bold mt-1 inline-block">Active for Applications</span>
+            <span className="text-[11px] text-[#8A302B] font-bold mt-1 inline-block">Active for Applications</span>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
@@ -277,35 +277,35 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
                   navigator.clipboard?.writeText(`${window.location.origin}/ambassador`);
                   toast.success('Ambassador link copied!');
                 }}
-                className="px-4 py-2 bg-[#003828] text-white rounded-xl text-xs font-bold border border-[#003828] hover:bg-white hover:text-[#003828] transition-all shrink-0 cursor-pointer"
+                className="px-4 py-2 bg-[#8A302B] text-white rounded-xl text-xs font-bold border border-[#8A302B] hover:bg-white hover:text-[#8A302B] transition-all shrink-0 cursor-pointer"
               >
                 Copy Link
               </button>
             </div>
           </div>
 
-          <div className="bg-[#003828]/5 rounded-3xl p-6 border border-[#003828]/15 flex flex-col justify-between">
+          <div className="bg-[#8A302B]/5 rounded-3xl p-6 border border-[#8A302B]/15 flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#003828] text-white flex items-center justify-center mb-4 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#8A302B] text-white flex items-center justify-center mb-4 shadow-sm">
                 <Globe size={24} />
               </div>
-              <h3 className="font-bold text-[#003828] text-lg">Campus Outreach Guidelines</h3>
+              <h3 className="font-bold text-[#8A302B] text-lg">Campus Outreach Guidelines</h3>
               <div className="mt-4 space-y-3">
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Share your verified referral link directly with university cohorts and clubs.</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Host monthly informational seminars regarding scholarship opportunities.</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Contact regional coordinators for campus booth authorization letters.</span>
                 </div>
               </div>
             </div>
-            <div className="mt-6 pt-4 border-t border-[#003828]/10 text-xs font-bold text-[#003828] flex items-center gap-1.5">
+            <div className="mt-6 pt-4 border-t border-[#8A302B]/10 text-xs font-bold text-[#8A302B] flex items-center gap-1.5">
               <span>Ambassador Secretariat:</span>
               <a href="mailto:ambassadors@espa.com" className="hover:underline font-normal text-stone-600">ambassadors@espa.com</a>
             </div>
@@ -373,7 +373,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
               <Building size={18} className="text-sky-700" />
             </div>
             <div className="text-2xl font-bold text-stone-900">2 Major Drives</div>
-            <span className="text-[11px] text-[#003828] font-bold mt-1 inline-block">Digital Libraries & Robotics</span>
+            <span className="text-[11px] text-[#8A302B] font-bold mt-1 inline-block">Digital Libraries & Robotics</span>
           </div>
 
           <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
@@ -401,7 +401,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
                   <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">80% Completed</span>
                 </div>
                 <div className="w-full bg-stone-200 h-2 rounded-full overflow-hidden">
-                  <div className="bg-[#003828] h-full rounded-full w-4/5"></div>
+                  <div className="bg-[#8A302B] h-full rounded-full w-4/5"></div>
                 </div>
               </div>
 
@@ -420,28 +420,28 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
             </div>
           </div>
 
-          <div className="bg-[#003828]/5 rounded-3xl p-6 border border-[#003828]/15 flex flex-col justify-between">
+          <div className="bg-[#8A302B]/5 rounded-3xl p-6 border border-[#8A302B]/15 flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#003828] text-white flex items-center justify-center mb-4 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#8A302B] text-white flex items-center justify-center mb-4 shadow-sm">
                 <Briefcase size={24} />
               </div>
-              <h3 className="font-bold text-[#003828] text-lg">Institutional Partner Desk</h3>
+              <h3 className="font-bold text-[#8A302B] text-lg">Institutional Partner Desk</h3>
               <div className="mt-4 space-y-3">
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Access quarterly institutional CSR impact statements and financial audits.</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Co-branded media releases require 7-day advance review with PR directorate.</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Request formal bilateral MoU renewals through executive board liaison.</span>
                 </div>
               </div>
             </div>
-            <div className="mt-6 pt-4 border-t border-[#003828]/10 text-xs font-bold text-[#003828] flex items-center gap-1.5">
+            <div className="mt-6 pt-4 border-t border-[#8A302B]/10 text-xs font-bold text-[#8A302B] flex items-center gap-1.5">
               <span>Partner Directorate:</span>
               <a href="mailto:partners@espa.com" className="hover:underline font-normal text-stone-600">partners@espa.com</a>
             </div>
@@ -487,7 +487,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
           <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
             <div className="flex justify-between items-center text-stone-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Lifetime Giving (PKR)</span>
-              <Wallet size={18} className="text-[#003828]" />
+              <Wallet size={18} className="text-[#8A302B]" />
             </div>
             <div className="text-2xl font-extrabold text-stone-900">PKR 750,000</div>
             <span className="text-[11px] text-emerald-700 font-bold mt-1 inline-block">100% Tax Deductible</span>
@@ -496,7 +496,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
           <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
             <div className="flex justify-between items-center text-stone-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Lifetime Giving (USD)</span>
-              <Wallet size={18} className="text-[#003828]" />
+              <Wallet size={18} className="text-[#8A302B]" />
             </div>
             <div className="text-2xl font-extrabold text-stone-900">$2,800 USD</div>
             <span className="text-[11px] text-emerald-700 font-bold mt-1 inline-block">International Wire</span>
@@ -514,12 +514,12 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
           <div className="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-2xs">
             <div className="flex justify-between items-center text-stone-400 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Impact Receipts</span>
-              <Download size={18} className="text-[#003828]" />
+              <Download size={18} className="text-[#8A302B]" />
             </div>
             <div className="text-base font-bold text-stone-900">All Certified</div>
             <button 
               onClick={() => { toast.success('Downloading full tax-deductible donor statement (PDF)...'); }}
-              className="text-[11px] text-[#003828] font-bold hover:underline mt-1 inline-block cursor-pointer"
+              className="text-[11px] text-[#8A302B] font-bold hover:underline mt-1 inline-block cursor-pointer"
             >
               Download Statement
             </button>
@@ -535,11 +535,11 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between text-xs font-bold text-stone-800 mb-1.5">
-                  <span className="flex items-center gap-1.5"><Building size={14} className="text-[#003828]" /> 18 Community Digital Libraries</span>
+                  <span className="flex items-center gap-1.5"><Building size={14} className="text-[#8A302B]" /> 18 Community Digital Libraries</span>
                   <span>PKR 375,000 (50%)</span>
                 </div>
                 <div className="w-full bg-stone-100 h-2.5 rounded-full overflow-hidden">
-                  <div className="bg-[#003828] h-full rounded-full w-1/2"></div>
+                  <div className="bg-[#8A302B] h-full rounded-full w-1/2"></div>
                 </div>
               </div>
 
@@ -565,28 +565,28 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
             </div>
           </div>
 
-          <div className="bg-[#003828]/5 rounded-3xl p-6 border border-[#003828]/15 flex flex-col justify-between">
+          <div className="bg-[#8A302B]/5 rounded-3xl p-6 border border-[#8A302B]/15 flex flex-col justify-between">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#003828] text-white flex items-center justify-center mb-4 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-[#8A302B] text-white flex items-center justify-center mb-4 shadow-sm">
                 <HandCoins size={24} />
               </div>
-              <h3 className="font-bold text-[#003828] text-lg">Tax & Stewardship Information</h3>
+              <h3 className="font-bold text-[#8A302B] text-lg">Tax & Stewardship Information</h3>
               <div className="mt-4 space-y-3">
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>All contributions qualify for certified tax deductions under NGO statutory registration.</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>Official digital stamped donation receipts are issued for each transaction.</span>
                 </div>
                 <div className="flex items-start gap-2.5 text-xs text-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#003828] mt-1.5 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8A302B] mt-1.5 shrink-0" />
                   <span>100% of earmarked donor funding is deployed directly to designated relief projects.</span>
                 </div>
               </div>
             </div>
-            <div className="mt-6 pt-4 border-t border-[#003828]/10 text-xs font-bold text-[#003828] flex items-center gap-1.5">
+            <div className="mt-6 pt-4 border-t border-[#8A302B]/10 text-xs font-bold text-[#8A302B] flex items-center gap-1.5">
               <span>Donor Relations:</span>
               <a href="mailto:donor-care@espa.com" className="hover:underline font-normal text-stone-600">donor-care@espa.com</a>
             </div>
@@ -764,11 +764,11 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
           <div
             key={idx}
             onClick={() => setActiveTab?.(card.tab)}
-            className="bg-white rounded-2xl border border-stone-200/80 shadow-2xs hover:shadow-md hover:border-[#003828]/40 transition-all p-6 flex flex-col justify-between cursor-pointer group"
+            className="bg-white rounded-2xl border border-stone-200/80 shadow-2xs hover:shadow-md hover:border-[#8A302B]/40 transition-all p-6 flex flex-col justify-between cursor-pointer group"
           >
             <div>
               <div className="mb-4">
-                <h3 className="text-[16px] font-bold text-stone-800 uppercase tracking-wider group-hover:text-[#003828] transition-colors">
+                <h3 className="text-[16px] font-bold text-stone-800 uppercase tracking-wider group-hover:text-[#8A302B] transition-colors">
                   {card.title}
                 </h3>
               </div>
@@ -780,7 +780,7 @@ export default function SummaryDashboard({ funds, currentUser, setActiveTab, use
               </div>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-stone-100 flex items-center text-xs font-medium text-stone-400 group-hover:text-[#003828] transition-colors">
+            <div className="mt-5 pt-3 border-t border-stone-100 flex items-center text-xs font-medium text-stone-400 group-hover:text-[#8A302B] transition-colors">
               <span>{card.footerText}</span>
             </div>
           </div>

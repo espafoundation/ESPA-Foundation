@@ -89,7 +89,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-const EMAIL_FOOTER = 'ESPA Foundation\nFrom Exclusion to Education';
+const EMAIL_FOOTER = 'ESPA Foundation\nHERITAGE TO OPPORTUNITIES';
 
 async function sendSystemEmail({
   to,
@@ -106,7 +106,7 @@ async function sendSystemEmail({
   text: string;
   html?: string;
 }) {
-  const finalText = text.includes('From Exclusion to Education')
+  const finalText = text.includes('HERITAGE TO OPPORTUNITIES')
     ? text
     : `${text.trim()}\n\n${EMAIL_FOOTER}`;
 
@@ -309,11 +309,11 @@ async function processApplicationStatusChange(req: any, res: any) {
     const subject = 'APPLICATION UPDATE: ESPA Foundation';
 
     const text = isApproved
-      ? `Dear ${applicantName},\n\nThank you for your interest in volunteering with ESPA Foundation and for taking the time to submit your application.\n\nWe are pleased to inform you that your volunteer application has been accepted. We appreciate your willingness to contribute your time, skills, and efforts towards our mission of helping deserving children access education.\n\nWe look forward to having you as part of the ESPA Foundation volunteer community. Further details regarding your role, responsibilities, and next steps will be shared with you shortly.\n\nWelcome to ESPA Foundation, and thank you for choosing to be part of the journey.\n\nESPA Foundation\nFrom Exclusion to Education`
-      : `Dear ${applicantName},\n\nThank you for your interest in volunteering with ESPA Foundation and for taking the time to submit your application.\n\nAfter careful review, we regret to inform you that we will not be moving forward with your application at this time.\n\nWe appreciate your interest in supporting ESPA Foundation and encourage you to stay connected with us for future volunteer opportunities.\n\nThank you for your time and understanding.\n\nESPA Foundation\nFrom Exclusion to Education`;
+      ? `Dear ${applicantName},\n\nThank you for your interest in volunteering with ESPA Foundation and for taking the time to submit your application.\n\nWe are pleased to inform you that your volunteer application has been accepted. We appreciate your willingness to contribute your time, skills, and efforts towards our mission of helping deserving children access education.\n\nWe look forward to having you as part of the ESPA Foundation volunteer community. Further details regarding your role, responsibilities, and next steps will be shared with you shortly.\n\nWelcome to ESPA Foundation, and thank you for choosing to be part of the journey.\n\nESPA Foundation\nHERITAGE TO OPPORTUNITIES`
+      : `Dear ${applicantName},\n\nThank you for your interest in volunteering with ESPA Foundation and for taking the time to submit your application.\n\nAfter careful review, we regret to inform you that we will not be moving forward with your application at this time.\n\nWe appreciate your interest in supporting ESPA Foundation and encourage you to stay connected with us for future volunteer opportunities.\n\nThank you for your time and understanding.\n\nESPA Foundation\nHERITAGE TO OPPORTUNITIES`;
 
     const html = isApproved
-      ? `<!DOCTYPE html><html><body><p>Dear ${applicantName},</p><p>Thank you for your interest in volunteering with ESPA Foundation and for taking the time to submit your application.</p><p>We are pleased to inform you that your volunteer application has been accepted. We appreciate your willingness to contribute your time, skills, and efforts towards our mission of helping deserving children access education.</p><p>We look forward to having you as part of the ESPA Foundation volunteer community. Further details regarding your role, responsibilities, and next steps will be shared with you shortly.</p><p>Welcome to ESPA Foundation, and thank you for choosing to be part of the journey.</p><p>ESPA Foundation<br>From Exclusion to Education</p></body></html>`
+      ? `<!DOCTYPE html><html><body><p>Dear ${applicantName},</p><p>Thank you for your interest in volunteering with ESPA Foundation and for taking the time to submit your application.</p><p>We are pleased to inform you that your volunteer application has been accepted. We appreciate your willingness to contribute your time, skills, and efforts towards our mission of helping deserving children access education.</p><p>We look forward to having you as part of the ESPA Foundation volunteer community. Further details regarding your role, responsibilities, and next steps will be shared with you shortly.</p><p>Welcome to ESPA Foundation, and thank you for choosing to be part of the journey.</p><p>ESPA Foundation<br>HERITAGE TO OPPORTUNITIES</p></body></html>`
       : undefined;
 
     try {
@@ -373,13 +373,71 @@ app.post('/api/contact', apiLimiter, async (req, res) => {
       to: 'foundationespa@gmail.com',
       replyTo: email,
       subject: `New Contact Form Submission from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\nESPA Foundation\nFrom Exclusion to Education`
+      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\nESPA Foundation\nHERITAGE TO OPPORTUNITIES`
     });
     res.json({ success: true });
   } catch (error) {
     console.error('Contact route error:', error);
     res.status(500).json({ error: 'Failed to send email' });
   }
+});
+
+const serverOrders: any[] = [];
+
+app.post('/api/orders', apiLimiter, async (req, res) => {
+  const {
+    items,
+    subtotalPkr,
+    deliveryFeePkr,
+    totalPkr,
+    artisanSharePkr,
+    educationSharePkr,
+    shipping,
+    paymentMethod,
+    transactionRef,
+  } = req.body || {};
+
+  if (!Array.isArray(items) || items.length === 0 || !shipping?.fullName || !shipping?.email || !shipping?.address) {
+    return res.status(400).json({ error: 'Order items and shipping information are required' });
+  }
+
+  const orderRef = `ESPA-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const createdAt = new Date().toISOString();
+
+  const orderRecord = {
+    orderRef,
+    createdAt,
+    items,
+    subtotalPkr,
+    deliveryFeePkr,
+    totalPkr,
+    artisanSharePkr,
+    educationSharePkr,
+    shipping,
+    paymentMethod: paymentMethod || 'cod',
+    transactionRef: transactionRef || 'N/A',
+  };
+
+  serverOrders.push(orderRecord);
+
+  // Best-effort notification email without failing order completion if SMTP is unconfigured
+  try {
+    const itemsSummary = items
+      .map((i: any) => `- ${i.title} (${i.variant}) x${i.quantity}: Rs. ${i.lineTotalPkr}`)
+      .join('\n');
+
+    await sendSystemEmail({
+      from: '"ESPA Store" <foundationespa@gmail.com>',
+      to: 'foundationespa@gmail.com',
+      replyTo: shipping.email,
+      subject: `New Artisan Order ${orderRef} (${String(paymentMethod || 'cod').toUpperCase()})`,
+      text: `Order Reference: ${orderRef}\nCustomer: ${shipping.fullName} (${shipping.email}, ${shipping.phone})\nAddress: ${shipping.address}, ${shipping.city} ${shipping.postalCode || ''}\nPayment Method: ${paymentMethod}\nTransaction Ref: ${transactionRef || 'N/A'}\n\nItems:\n${itemsSummary}\n\nTotal: Rs. ${totalPkr} (Artisan Share: Rs. ${artisanSharePkr} | ESPA Cause: Rs. ${educationSharePkr})`,
+    });
+  } catch (emailErr) {
+    console.warn('Order notification email skipped:', (emailErr as any)?.message || emailErr);
+  }
+
+  return res.json({ success: true, orderRef, createdAt });
 });
 
 app.post('/api/volunteer', apiLimiter, async (req, res) => {
@@ -435,7 +493,7 @@ app.post('/api/volunteer', apiLimiter, async (req, res) => {
       to: 'foundationespa@gmail.com',
       replyTo: email,
       subject: `New Volunteer Application: ${candidateName} (${volunteer_target || 'Foundation'})`,
-      text: `Name: ${candidateName}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nGender: ${gender || 'N/A'}\nDate of Birth: ${dob || 'N/A'}\nCity: ${city || 'N/A'}\nCountry: ${country || 'N/A'}\nVolunteering With: ${volunteer_target || 'Foundation'}\nLibrary Position: ${library_role || 'N/A'}\nLanguages: ${languagesList}\nAvailability: ${availability}${skills ? `\nSkills: ${skills}` : ''}\nMotivation: ${message || 'N/A'}\n\nESPA Foundation\nFrom Exclusion to Education`
+      text: `Name: ${candidateName}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nGender: ${gender || 'N/A'}\nDate of Birth: ${dob || 'N/A'}\nCity: ${city || 'N/A'}\nCountry: ${country || 'N/A'}\nVolunteering With: ${volunteer_target || 'Foundation'}\nLibrary Position: ${library_role || 'N/A'}\nLanguages: ${languagesList}\nAvailability: ${availability}${skills ? `\nSkills: ${skills}` : ''}\nMotivation: ${message || 'N/A'}\n\nESPA Foundation\nHERITAGE TO OPPORTUNITIES`
     });
     // Store application in serverApplications
     const appId = req.body.id || `app_vol_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
@@ -525,7 +583,7 @@ app.post('/api/partner', apiLimiter, async (req, res) => {
       to: 'foundationespa@gmail.com',
       replyTo: email,
       subject: `New Partnership Proposal from ${organization}`,
-      text: `Name: ${candidateName}\nOrganization: ${organization}\nDesignation: ${designation || 'N/A'}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nPersonal Location: ${personalLocation || 'N/A'}\nHeadquarters Location: ${orgLocation || 'N/A'}\nPartnership Category: ${partnership_type || 'N/A'}\nWebsite: ${website || 'N/A'}\n\nProposal:\n${proposal}\n\nTimeline/Goals:\n${timeline_or_goals || 'N/A'}\n\nESPA Foundation\nFrom Exclusion to Education`
+      text: `Name: ${candidateName}\nOrganization: ${organization}\nDesignation: ${designation || 'N/A'}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nPersonal Location: ${personalLocation || 'N/A'}\nHeadquarters Location: ${orgLocation || 'N/A'}\nPartnership Category: ${partnership_type || 'N/A'}\nWebsite: ${website || 'N/A'}\n\nProposal:\n${proposal}\n\nTimeline/Goals:\n${timeline_or_goals || 'N/A'}\n\nESPA Foundation\nHERITAGE TO OPPORTUNITIES`
     });
     // Store partner application in serverApplications
     const appId = req.body.id || `app_part_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
@@ -604,7 +662,7 @@ app.post('/api/ambassador', apiLimiter, async (req, res) => {
       to: 'foundationespa@gmail.com',
       replyTo: email,
       subject: `New Ambassador Application from ${candidateName}`,
-      text: `Name: ${candidateName}\nEmail: ${email}\nPhone: ${phone}\nWhatsApp: ${whatsapp || 'N/A'}\nSocial Media: ${social || 'N/A'}\n\nMotivation:\n${motivation}\n\nESPA Foundation\nFrom Exclusion to Education`
+      text: `Name: ${candidateName}\nEmail: ${email}\nPhone: ${phone}\nWhatsApp: ${whatsapp || 'N/A'}\nSocial Media: ${social || 'N/A'}\n\nMotivation:\n${motivation}\n\nESPA Foundation\nHERITAGE TO OPPORTUNITIES`
     });
     // Store ambassador application in serverApplications
     const appId = req.body.id || `app_amb_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
@@ -684,7 +742,7 @@ app.post('/api/election', apiLimiter, async (req, res) => {
       from: '"ESPA Website" <foundationespa@gmail.com>',
       to: 'foundationespa@gmail.com',
       subject: `New Election Ballot Submitted by ${voterName}`,
-      text: `Voter Name: ${voterName}\n\nPresident: ${president}\nVice President: ${vicePresident}\nGeneral Secretary: ${generalSecretary}\nJoint Secretary: ${jointSecretary}\nTreasurer: ${treasurer}\nExecutive Member 1: ${executiveMember1}\nExecutive Member 2: ${executiveMember2}\n\nESPA Foundation\nFrom Exclusion to Education`
+      text: `Voter Name: ${voterName}\n\nPresident: ${president}\nVice President: ${vicePresident}\nGeneral Secretary: ${generalSecretary}\nJoint Secretary: ${jointSecretary}\nTreasurer: ${treasurer}\nExecutive Member 1: ${executiveMember1}\nExecutive Member 2: ${executiveMember2}\n\nESPA Foundation\nHERITAGE TO OPPORTUNITIES`
     });
 
     res.json({ success: true, message: 'Votes submitted successfully' });
@@ -1022,7 +1080,7 @@ app.post('/api/send-otp', apiLimiter, async (req, res) => {
       from: `"${senderTitle}" <foundationespa@gmail.com>`,
       to: email,
       subject: subjectLine,
-      text: `Your ESPA verification code is: ${finalOtp}\n\nThis verification code will expire in 10 minutes.\n\nIf you did not initiate this request, you can safely ignore this email.\n\nESPA Foundation\nFrom Exclusion to Education`
+      text: `Your ESPA verification code is: ${finalOtp}\n\nThis verification code will expire in 10 minutes.\n\nIf you did not initiate this request, you can safely ignore this email.\n\nESPA Foundation\nHERITAGE TO OPPORTUNITIES`
     });
     console.log(`Successfully processed plain text OTP for ${email}: ${finalOtp}`);
 

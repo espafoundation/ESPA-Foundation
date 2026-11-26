@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import TealBorderDivider from '../components/TealBorderDivider';
 
 export default function ServicesPage() {
   const services = [
@@ -50,41 +51,46 @@ export default function ServicesPage() {
         <meta property="og:description" content="Explore the services provided by ESPA Foundation." />
       </Helmet>
 
-      <div className="pt-24 pb-12 bg-white text-center px-4">
-         <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-[#003828]">Our Services</h1>
-      </div>
+      <section className="pt-20 pb-14 bg-white text-center px-4">
+        <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-[#8A302B]">Our Services</h1>
+      </section>
+
+      <TealBorderDivider />
 
       <div className="flex flex-col">
         {services.map((service, idx) => {
-          const isGreenBg = idx % 2 !== 0; 
-          const bgColor = isGreenBg ? 'bg-[#003828]' : 'bg-white';
-          const textColor = isGreenBg ? 'text-white' : 'text-[#003828]';
-          const descColor = isGreenBg ? 'text-white/80' : 'text-[#003828]/70';
+          const isPrimaryBg = idx % 2 === 0; 
+          const bgColor = isPrimaryBg ? 'bg-[#8A302B]' : 'bg-white';
+          const textColor = isPrimaryBg ? 'text-white' : 'text-[#8A302B]';
+          const descColor = isPrimaryBg ? 'text-white/80' : 'text-[#8A302B]/70';
           const isReversed = idx % 2 !== 0;
 
           return (
-            <section key={idx} className={`${bgColor} py-16 md:py-24 transition-colors duration-300`}>
-              <div className="max-w-6xl mx-auto px-4 md:px-16 flex flex-col md:flex-row items-center gap-8 md:gap-16">
-                
-                {/* Image */}
-                <div className={`w-full md:w-1/2 aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl ${isGreenBg ? 'bg-black/20' : 'bg-[#003828]/5'} transition-all duration-300 relative group cursor-pointer ${isReversed ? 'md:order-2' : ''}`}>
-                  <img src={service.img} alt={service.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                </div>
-                
-                {/* Text */}
-                <div className={`w-full md:w-1/2 ${isReversed ? 'md:order-1 text-left' : 'text-left'}`}>
-                  <Link to={service.link} className="inline-block hover:opacity-80 transition-opacity">
-                    <h2 className={`font-display text-3xl md:text-4xl font-bold tracking-tight mb-4 ${textColor}`}>
-                      {service.title}
-                    </h2>
-                  </Link>
-                  <p className={`font-sans text-xl font-normal leading-relaxed text-justify ${descColor}`}>
-                    {service.desc}
-                  </p>
-                </div>
+            <React.Fragment key={service.id}>
+              <section className={`${bgColor} py-16 md:py-24 transition-colors duration-300`}>
+                <div className="max-w-6xl mx-auto px-4 md:px-16 flex flex-col md:flex-row items-center gap-8 md:gap-16">
+                  
+                  {/* Image */}
+                  <div className={`w-full md:w-1/2 aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl ${isPrimaryBg ? 'bg-black/20' : 'bg-[#8A302B]/5'} transition-all duration-300 relative group cursor-pointer ${isReversed ? 'md:order-2' : ''}`}>
+                    <img src={service.img} alt={service.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  </div>
+                  
+                  {/* Text */}
+                  <div className={`w-full md:w-1/2 ${isReversed ? 'md:order-1 text-left' : 'text-left'}`}>
+                    <Link to={service.link} className="inline-block hover:opacity-80 transition-opacity">
+                      <h2 className={`font-display text-3xl md:text-4xl font-bold tracking-tight mb-4 ${textColor}`}>
+                        {service.title}
+                      </h2>
+                    </Link>
+                    <p className={`font-sans text-xl font-normal leading-relaxed text-justify ${descColor}`}>
+                      {service.desc}
+                    </p>
+                  </div>
 
-              </div>
-            </section>
+                </div>
+              </section>
+              {idx < services.length - 1 && <TealBorderDivider />}
+            </React.Fragment>
           )
         })}
       </div>

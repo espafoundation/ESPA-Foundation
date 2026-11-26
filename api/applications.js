@@ -72,7 +72,7 @@ We look forward to having you as part of the ESPA Foundation volunteer community
 Welcome to ESPA Foundation, and thank you for choosing to be part of the journey.
 
 ESPA Foundation
-From Exclusion to Education`
+HERITAGE TO OPPORTUNITIES`
     : `Dear ${applicantName},
 
 Thank you for your interest in volunteering with ESPA Foundation and for taking the time to submit your application.
@@ -84,7 +84,7 @@ We appreciate your interest in supporting ESPA Foundation and encourage you to s
 Thank you for your time and understanding.
 
 ESPA Foundation
-From Exclusion to Education`;
+HERITAGE TO OPPORTUNITIES`;
 
   const info = await transporter.sendMail({
     from: `"ESPA Foundation" <${process.env.EMAIL_USER}>`,

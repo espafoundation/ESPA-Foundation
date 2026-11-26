@@ -12,7 +12,7 @@ const DetailRow = ({ label, value, subValue, highlight = false }: { label: strin
     setCopied(true);
     toast.success(`${label} copied!`, {
       style: {
-        background: '#003828',
+        background: '#8A302B',
         color: '#fff',
         borderRadius: '12px'
       }
@@ -51,15 +51,15 @@ export default function Donate() {
   }, [location]);
 
   const SectionHeader = ({ title, subtitle }: { title: string, subtitle: string }) => (
-    <div className="text-center max-w-3xl mx-auto mb-16">
-      <motion.h2 
+    <div className="text-center max-w-3xl mx-auto">
+      <motion.h1 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-3xl md:text-5xl font-bold text-[#003828] mb-6 tracking-tight"
+        className="text-3xl md:text-5xl font-bold text-[#8A302B] mb-6 tracking-tight"
       >
         {title}
-      </motion.h2>
+      </motion.h1>
       <motion.p 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -73,20 +73,19 @@ export default function Donate() {
   );
 
   return (
-    <div className="min-h-screen bg-stone-50 pt-16 md:pt-24 pb-24">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-12 md:mt-0">
-        <SectionHeader 
-          title="Make a Donation" 
-          subtitle="You can support the ESPA Foundation directly by making a secure online donation or a bank transfer to one of our regional accounts below. Your contribution helps us expand educational access globally."
-        />
-
-
-        <div className="text-center mb-10">
-          <h3 className="text-2xl font-bold text-stone-900">Or Donate via Bank Transfer</h3>
-          <p className="text-stone-500 mt-2">Select your region below for direct bank transfer details.</p>
+    <div className="min-h-screen bg-white">
+      <section className="bg-white pt-16 md:pt-20 pb-8 px-6 md:px-12">
+        <div className="max-w-7xl mx-auto">
+          <SectionHeader 
+            title="Make a Donation" 
+            subtitle="You can support the ESPA Foundation directly by making a secure online donation or a bank transfer to one of our regional accounts below. Your contribution helps us expand educational access globally."
+          />
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <section className="pt-4 pb-16 md:pt-6 md:pb-24 px-6 md:px-12 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
           {/* Canada */}
           <motion.div 
@@ -94,7 +93,7 @@ export default function Donate() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="bg-[#003828] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
+            className="bg-[#8A302B] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
           >
             <h3 className="text-2xl font-bold mb-8 border-b border-white/20 pb-4">
               Canadian Donors
@@ -115,7 +114,7 @@ export default function Donate() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="bg-[#003828] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
+            className="bg-[#8A302B] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
           >
             <h3 className="text-2xl font-bold mb-8 border-b border-white/20 pb-4">
               UK & European Donors
@@ -136,7 +135,7 @@ export default function Donate() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="bg-[#003828] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
+            className="bg-[#8A302B] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
           >
             <h3 className="text-2xl font-bold mb-8 border-b border-white/20 pb-4">
               US Donors
@@ -151,8 +150,9 @@ export default function Donate() {
             </div>
           </motion.div>
 
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

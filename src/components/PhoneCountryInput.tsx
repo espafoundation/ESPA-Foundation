@@ -116,7 +116,7 @@ export default function PhoneCountryInput({
           className={`flex items-stretch bg-white border rounded-xl shadow-xs transition-all ${
             error
               ? 'border-red-500 ring-1 ring-red-500'
-              : 'border-stone-200 focus-within:border-[#003828] focus-within:ring-1 focus-within:ring-[#003828]'
+              : 'border-stone-200 focus-within:border-[#8A302B] focus-within:ring-1 focus-within:ring-[#8A302B]'
           }`}
         >
           {/* Country Code Trigger */}
@@ -160,7 +160,7 @@ export default function PhoneCountryInput({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search country or code..."
-                  className="w-full pl-8 pr-3 py-2 bg-white border border-stone-200 rounded-xl text-xs text-stone-800 focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828]"
+                  className="w-full pl-8 pr-3 py-2 bg-white border border-stone-200 rounded-xl text-xs text-stone-800 focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]"
                 />
               </div>
             </div>
@@ -179,8 +179,8 @@ export default function PhoneCountryInput({
                         setIsOpen(false);
                         setSearchQuery('');
                       }}
-                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-[#003828]/5 transition-colors cursor-pointer ${
-                        isSelected ? 'bg-[#003828]/10 font-bold text-[#003828]' : 'text-stone-700'
+                      className={`w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-[#8A302B]/5 transition-colors cursor-pointer ${
+                        isSelected ? 'bg-[#8A302B]/10 font-bold text-[#8A302B]' : 'text-stone-700'
                       }`}
                     >
                       <div className="flex items-center gap-2 truncate pr-2">

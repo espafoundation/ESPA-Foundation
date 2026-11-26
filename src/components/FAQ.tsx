@@ -8,24 +8,24 @@ export default function FAQ() {
 
  const faqs = [
  { 
- q: 'How is my donation used?', 
- a: 'Your donation is used to build modern, fully-equipped libraries in rural schools, and to provide merit and need-based scholarships. These funds directly construct physical spaces, purchase books, and cover tuition fees for students in the Gilgit-Baltistan region.' 
+ q: 'How do Artisan products work, and what percentage goes to the Artisans vs. ESPA Foundation?', 
+ a: 'Our handcrafted cultural collection (Shoqa, Pakol, Khoi, Khalta, Banain, and Lae) is made directly by artisans in northern Pakistan. From every sale, 60% goes directly to the Artisans as fair pay for their craftsmanship and labor, while ESPA Foundation keeps 30% strictly for its educational cause (building rural community libraries and funding need- and merit-based scholarships). The remaining 10% covers packaging, delivery coordination, and payment handling.' 
  },
  { 
- q: 'What percentage of my donation goes directly to programs vs operations?', 
- a: 'We are proud to say that 100% of public donations go directly to funding our libraries and scholarships. Our core operational and administrative costs are covered by private founders and institutional grants.' 
+ q: 'What payment methods are accepted at checkout?', 
+ a: 'On our checkout page, you can pay conveniently using Cash on Delivery (COD) anywhere across Pakistan, scan and pay online via QR Code (Raast, JazzCash, Easypaisa, or bank app), or pay online via Debit/Credit Card. Orders of Rs. 5,000 or more qualify for free delivery.' 
+ },
+ { 
+ q: 'How are donations and ESPA Foundation’s share of product sales used?', 
+ a: 'Funds are used to build modern, fully-equipped libraries in rural schools, provide digital library laptops, and fund merit- and need-based scholarships for students across underserved mountain communities.' 
+ },
+ { 
+ q: 'What percentage of direct donations goes to programs vs. operations?', 
+ a: '100% of direct public donations go straight to funding our libraries and scholarships, while product revenue transparently divides 60% to artisans, 30% to ESPA education programs, and 10% to fulfillment.' 
  },
  { 
  q: 'Is my donation tax-deductible?', 
- a: 'Yes. ESPA Foundation is a registered 501(c)(3) non-profit organization (or your local equivalent), making all financial contributions fully tax-deductible to the extent allowed by law. You will automatically receive a tax receipt via email and in your User Dashboard.' 
- },
- { 
- q: 'Can I set up a recurring/monthly donation?', 
- a: 'Absolutely. When making a donation through our portal, simply toggle the "Make this a monthly recurring donation" option. Monthly giving provides us with reliable funding to plan long-term projects.' 
- },
- { 
- q: 'How can I see where my money went?', 
- a: 'We believe in complete transparency. Once you donate, you will gain access to a private User Dashboard where you can view your lifetime giving, track exact fund allocations (e.g., Library vs. Scholarship funds), and read organizational updates showing the impact of your gifts.' 
+ a: 'Yes. ESPA Foundation operates as a registered non-profit organization, making direct financial contributions eligible for tax receipts according to applicable local regulations.' 
  },
  { 
  q: 'Can I volunteer with ESPA Foundation?', 
@@ -38,21 +38,21 @@ export default function FAQ() {
  ];
 
  return (
- <section id="faq" className="bg-white py-16 md:py-24 text-[#003828] transition-colors duration-300">
+ <section id="faq" className="bg-[#8A302B] py-16 md:py-24 text-white transition-colors duration-300">
  <div className="max-w-6xl mx-auto px-4 md:px-16">
  <div className="text-center mb-12 md:mb-20">
- <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight mb-2 md:mb-3">Frequently Asked Questions</h2>
+ <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight mb-2 md:mb-3 text-white">Frequently Asked Questions</h2>
  </div>
  
  <div className="flex flex-col gap-4">
  {faqs.map((faq, i) => (
- <div key={i} className="border-b border-[#003828]/10 overflow-hidden transition-colors duration-300">
+ <div key={i} className="border-b border-white/15 overflow-hidden transition-colors duration-300">
  <button 
  onClick={() => setOpenIndex(openIndex === i ? null : i)}
  className="w-full py-6 flex items-center justify-between text-left focus:outline-none cursor-pointer group"
  >
- <span className="font-display text-xl md:text-2xl font-bold pr-8 group-hover:text-[#003828]/80 transition-colors">{faq.q}</span>
- <span className="flex-shrink-0 text-[#003828]/50 group-hover:text-[#003828] transition-colors">
+ <span className="font-display text-xl md:text-2xl font-bold pr-8 text-white group-hover:text-white/80 transition-colors">{faq.q}</span>
+ <span className="flex-shrink-0 text-white/70 group-hover:text-white transition-colors">
  {openIndex === i ? <Minus size={24} /> : <Plus size={24} />}
  </span>
  </button>
@@ -60,7 +60,7 @@ export default function FAQ() {
  {openIndex === i && (
  <div
  >
- <p className="text-justify pb-4 md:pb-6 font-sans text-lg text-[#003828]/70 transition-colors duration-300">
+ <p className="text-justify pb-4 md:pb-6 font-sans text-lg text-white/80 transition-colors duration-300">
  {faq.a}
  </p>
  </div>

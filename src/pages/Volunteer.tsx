@@ -23,6 +23,7 @@ import {
 import SearchableDropdown, { DropdownOption } from '../components/SearchableDropdown';
 import PhoneCountryInput from '../components/PhoneCountryInput';
 import { RECAPTCHA_SITE_KEY } from '../config/recaptcha';
+import TealBorderDivider from '../components/TealBorderDivider';
 
 interface LanguageSkill {
   language: string;
@@ -830,7 +831,7 @@ export default function Volunteer() {
   const candidateFullName = formData.full_name?.trim() || '';
 
   return (
-    <div className="bg-[#FAF9F5] min-h-screen py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#FAF9F5] min-h-screen">
       <Helmet>
         <title>Become a Volunteer | ESPA Foundation</title>
         <meta name="description" content="Join our mission as a volunteer at ESPA Foundation or ESPA Digital Library. Empower communities through education and open digital access." />
@@ -838,43 +839,50 @@ export default function Volunteer() {
         <meta property="og:description" content="Join our mission as a volunteer at ESPA Foundation or ESPA Digital Library. Empower communities through education and open digital access." />
       </Helmet>
 
-      <div className="max-w-4xl mx-auto">
-        {/* Navigation Breadcrumb */}
-        <div className="mb-8">
-          <button 
-            type="button"
-            onClick={handleBack}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#003828] hover:text-[#003828]/70 transition-colors cursor-pointer"
-          >
-            <ArrowLeft size={16} />
-            Back
-          </button>
-        </div>
+      <section className="bg-white py-10 md:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          {/* Navigation Breadcrumb */}
+          <div className="mb-6">
+            <button 
+              type="button"
+              onClick={handleBack}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#8A302B] hover:text-[#8A302B]/70 transition-colors cursor-pointer"
+            >
+              <ArrowLeft size={16} />
+              Back
+            </button>
+          </div>
 
-        {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#003828] mb-4">
-            Become a Volunteer
-          </h1>
-          <p className="font-sans text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto text-center">
-            <span className="block">Join our mission to empower communities</span>
-            <span className="block">through education and open access to knowledge.</span>
-          </p>
+          {/* Page Header */}
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#8A302B] mb-4">
+              Become a Volunteer
+            </h1>
+            <p className="font-sans text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto text-center">
+              <span className="block">Join our mission to empower communities</span>
+              <span className="block">through education and open access to knowledge.</span>
+            </p>
+          </div>
         </div>
+      </section>
 
-        {/* Form or Confirmation Card */}
-        <div className="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-6 sm:p-10 md:p-12">
+      <TealBorderDivider />
+
+      <section className="py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          {/* Form or Confirmation Card */}
+          <div className="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-6 sm:p-10 md:p-12">
           {isSubmitted ? (
             /* Thank you success screen replacing form content */
             <div className="text-center py-12 px-4 max-w-lg mx-auto animate-in fade-in zoom-in-95 duration-200">
-              <div className="w-20 h-20 bg-[#003828]/10 text-[#003828] rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle2 size={44} className="text-[#003828]" />
+              <div className="w-20 h-20 bg-[#8A302B]/10 text-[#8A302B] rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle2 size={44} className="text-[#8A302B]" />
               </div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-stone-900 mb-3">
                 Application Submitted!
               </h2>
               <p className="text-stone-600 mb-2 leading-relaxed">
-                Thank you, <span className="font-semibold text-stone-900">{candidateFullName || 'Applicant'}</span>, for applying to volunteer with <span className="font-semibold text-[#003828]">ESPA Foundation</span>.
+                Thank you, <span className="font-semibold text-stone-900">{candidateFullName || 'Applicant'}</span>, for applying to volunteer with <span className="font-semibold text-[#8A302B]">ESPA Foundation</span>.
               </p>
               <p className="text-sm text-stone-500 mb-8 leading-relaxed">
                 Your application has been successfully received and will be reviewed shortly. You will receive an email at <span className="font-medium text-stone-800">{formData.email}</span> with an update on the status of your application and any further information regarding the next steps.
@@ -883,7 +891,7 @@ export default function Volunteer() {
                 <button
                   type="button"
                   onClick={handleGoHome}
-                  className="bg-[#003828] text-white border border-[#003828] px-8 py-3.5 rounded-full font-bold text-sm hover:bg-white hover:text-[#003828] hover:border-[#003828] transition-all text-center inline-flex items-center gap-2 shadow-sm cursor-pointer"
+                  className="bg-[#8A302B] text-white border border-[#8A302B] px-8 py-3.5 rounded-full font-bold text-sm hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] transition-all text-center inline-flex items-center gap-2 shadow-sm cursor-pointer"
                 >
                   <ArrowLeft size={16} />
                   Home
@@ -894,7 +902,7 @@ export default function Volunteer() {
             /* Real-Time Email Verification Step (OTP) */
             <div className="py-6 sm:py-8 max-w-lg mx-auto animate-in fade-in zoom-in-95 duration-200">
               <div className="text-center mb-6">
-                <div className="w-16 h-16 bg-[#003828]/10 text-[#003828] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-2xs">
+                <div className="w-16 h-16 bg-[#8A302B]/10 text-[#8A302B] rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-2xs">
                   <Mail size={32} />
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-stone-900 mb-2">
@@ -927,8 +935,8 @@ export default function Volunteer() {
                         otpError 
                           ? 'border-red-500 ring-1 ring-red-500 text-red-600' 
                           : digit 
-                            ? 'border-[#003828] text-[#003828] ring-1 ring-[#003828]/30' 
-                            : 'border-stone-200 text-stone-900 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            ? 'border-[#8A302B] text-[#8A302B] ring-1 ring-[#8A302B]/30' 
+                            : 'border-stone-200 text-stone-900 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                   ))}
@@ -945,7 +953,7 @@ export default function Volunteer() {
                   type="button"
                   onClick={handleFinalizeAccount}
                   disabled={isFinalizing || enteredOtp.join('').length < 6}
-                  className="w-full mt-4 py-3.5 px-6 bg-[#003828] text-white rounded-xl text-sm font-bold border border-[#003828] hover:bg-white hover:text-[#003828] hover:border-[#003828] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full mt-4 py-3.5 px-6 bg-[#8A302B] text-white rounded-xl text-sm font-bold border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isFinalizing ? (
                     <>
@@ -982,7 +990,7 @@ export default function Volunteer() {
                         type="button"
                         onClick={handleResendOtp}
                         disabled={isResending}
-                        className="text-[#003828] hover:text-[#00261B] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        className="text-[#8A302B] hover:text-[#63201C] font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
                       >
                         <RotateCcw size={13} className={isResending ? 'animate-spin' : ''} />
                         {isResending ? 'Sending...' : 'Resend Code'}
@@ -996,7 +1004,7 @@ export default function Volunteer() {
             <form onSubmit={handleSubmit} noValidate className="space-y-8">
               {/* Personal Information */}
               <div className="space-y-4">
-                <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider">
+                <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider">
                   Personal Information<span className="text-red-500">*</span>
                 </h3>
 
@@ -1018,7 +1026,7 @@ export default function Volunteer() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('full_name')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('full_name') && (
@@ -1045,7 +1053,7 @@ export default function Volunteer() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('email')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('email') && (
@@ -1106,13 +1114,13 @@ export default function Volunteer() {
                         className={`w-full pl-4 pr-11 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                           shouldShowError('password')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#003828] transition-colors p-0.5 cursor-pointer flex items-center justify-center focus:outline-none"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#8A302B] transition-colors p-0.5 cursor-pointer flex items-center justify-center focus:outline-none"
                         title={showPassword ? 'Hide password' : 'Show password'}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
@@ -1143,13 +1151,13 @@ export default function Volunteer() {
                         className={`w-full pl-4 pr-11 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                           shouldShowError('confirm_password')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#003828] transition-colors p-0.5 cursor-pointer flex items-center justify-center focus:outline-none"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#8A302B] transition-colors p-0.5 cursor-pointer flex items-center justify-center focus:outline-none"
                         title={showConfirmPassword ? 'Hide password' : 'Show password'}
                         aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                       >
@@ -1178,7 +1186,7 @@ export default function Volunteer() {
                         className={`w-full pl-4 pr-11 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs focus:outline-none appearance-none cursor-pointer ${
                           shouldShowError('gender')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       >
                         <option value="" disabled>Select Your Gender</option>
@@ -1214,7 +1222,7 @@ export default function Volunteer() {
                       className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                         shouldShowError('dob')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     />
                     {shouldShowError('dob') && (
@@ -1281,7 +1289,7 @@ export default function Volunteer() {
                         className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none disabled:bg-stone-50 disabled:text-stone-400 ${
                           shouldShowError('city')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                     )}
@@ -1312,7 +1320,7 @@ export default function Volunteer() {
                         className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 focus:outline-none ${
                           shouldShowError('city')
                             ? 'border-red-500 ring-1 ring-red-500'
-                            : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                            : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                         }`}
                       />
                       {shouldShowError('city') && (
@@ -1328,7 +1336,7 @@ export default function Volunteer() {
               {/* Languages Section */}
               <div className="space-y-3 pt-4 border-t border-stone-100">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider">
+                  <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider">
                     Languages<span className="text-red-500">*</span>
                   </h3>
                 </div>
@@ -1346,8 +1354,8 @@ export default function Volunteer() {
                           key={idx}
                           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs bg-white text-stone-900 border border-stone-200 shadow-2xs transition-all animate-in fade-in"
                         >
-                          <span className="font-semibold text-[#003828]">{langName}</span>
-                          <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-[#003828]/10 text-[#003828] border border-[#003828]/20">
+                          <span className="font-semibold text-[#8A302B]">{langName}</span>
+                          <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-[#8A302B]/10 text-[#8A302B] border border-[#8A302B]/20">
                             {langFluency}
                           </span>
                           <button
@@ -1377,7 +1385,7 @@ export default function Volunteer() {
                       onChange={(e) => setLanguageInput(e.target.value)}
                       onKeyDown={handleKeyDownLanguage}
                       placeholder="Enter Language Name"
-                      className="w-full px-4 py-2.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828] text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400"
+                      className="w-full px-4 py-2.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400"
                     />
                   </div>
                   <div className="sm:col-span-4">
@@ -1388,7 +1396,7 @@ export default function Volunteer() {
                       <select
                         value={fluencyInput}
                         onChange={(e) => setFluencyInput(e.target.value as LanguageSkill['fluency'])}
-                        className="w-full pl-4 pr-10 py-2.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#003828] focus:ring-1 focus:ring-[#003828] text-stone-900 text-sm font-medium transition-all shadow-xs appearance-none cursor-pointer"
+                        className="w-full pl-4 pr-10 py-2.5 bg-white border border-stone-200 rounded-xl focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] text-stone-900 text-sm font-medium transition-all shadow-xs appearance-none cursor-pointer"
                       >
                         <option value="Native / Bilingual">Native / Bilingual</option>
                         <option value="Fluent">Fluent</option>
@@ -1406,7 +1414,7 @@ export default function Volunteer() {
                       type="button"
                       onClick={handleAddLanguage}
                       disabled={!(languageInput || '').trim()}
-                      className="w-full py-2.5 bg-[#003828] text-white text-xs font-bold rounded-xl border border-[#003828] hover:bg-white hover:text-[#003828] hover:border-[#003828] disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-xs"
+                      className="w-full py-2.5 bg-[#8A302B] text-white text-xs font-bold rounded-xl border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-xs"
                     >
                       <Plus size={14} />
                       Add
@@ -1424,7 +1432,7 @@ export default function Volunteer() {
               {/* Organization Selection: neither selected by default */}
               <div className="space-y-4 pt-4 border-t border-stone-100">
                 <div>
-                  <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider mb-1">
+                  <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider mb-1">
                     Where Would You Like to Volunteer?<span className="text-red-500">*</span>
                   </h3>
                   <p className="text-xs text-stone-500">
@@ -1446,7 +1454,7 @@ export default function Volunteer() {
                     }}
                     className={`relative p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between select-none overflow-hidden min-w-0 ${
                       targets.foundation
-                        ? 'border-[#003828] bg-[#003828]/5 shadow-xs'
+                        ? 'border-[#8A302B] bg-[#8A302B]/5 shadow-xs'
                         : shouldShowError('targets')
                         ? 'border-red-400 bg-red-50/20 hover:border-red-500'
                         : 'border-stone-200 bg-white hover:border-stone-300'
@@ -1462,12 +1470,12 @@ export default function Volunteer() {
                         />
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className={`text-xs font-bold ${targets.foundation ? 'text-[#003828]' : 'text-stone-400'}`}>
+                        <span className={`text-xs font-bold ${targets.foundation ? 'text-[#8A302B]' : 'text-stone-400'}`}>
                           {targets.foundation ? 'Selected' : 'Click to select'}
                         </span>
                         <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
                           targets.foundation 
-                            ? 'bg-[#003828] border-[#003828] text-white' 
+                            ? 'bg-[#8A302B] border-[#8A302B] text-white' 
                             : 'border-stone-300 bg-white'
                         }`}>
                           {targets.foundation && <Check size={14} strokeWidth={3} />}
@@ -1492,7 +1500,7 @@ export default function Volunteer() {
                     }}
                     className={`relative p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between select-none overflow-hidden min-w-0 ${
                       targets.library
-                        ? 'border-[#003828] bg-[#003828]/5 shadow-xs'
+                        ? 'border-[#8A302B] bg-[#8A302B]/5 shadow-xs'
                         : shouldShowError('targets')
                         ? 'border-red-400 bg-red-50/20 hover:border-red-500'
                         : 'border-stone-200 bg-white hover:border-stone-300'
@@ -1508,12 +1516,12 @@ export default function Volunteer() {
                         />
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className={`text-xs font-bold ${targets.library ? 'text-[#003828]' : 'text-stone-400'}`}>
+                        <span className={`text-xs font-bold ${targets.library ? 'text-[#8A302B]' : 'text-stone-400'}`}>
                           {targets.library ? 'Selected' : 'Click to select'}
                         </span>
                         <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
                           targets.library 
-                            ? 'bg-[#003828] border-[#003828] text-white' 
+                            ? 'bg-[#8A302B] border-[#8A302B] text-white' 
                             : 'border-stone-300 bg-white'
                         }`}>
                           {targets.library && <Check size={14} strokeWidth={3} />}
@@ -1546,7 +1554,7 @@ export default function Volunteer() {
                       <label
                         className={`p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                           libraryRole === 'Moderator'
-                            ? 'border-[#003828] bg-[#003828]/5 shadow-xs'
+                            ? 'border-[#8A302B] bg-[#8A302B]/5 shadow-xs'
                             : shouldShowError('libraryRole')
                             ? 'border-red-400 bg-red-50/20 hover:border-red-500'
                             : 'border-stone-200/90 bg-white hover:border-stone-300'
@@ -1555,7 +1563,7 @@ export default function Volunteer() {
                         <div>
                           <div className="flex items-center justify-between gap-3 mb-3">
                             <div className="flex items-center gap-2">
-                              <div className="w-8 h-8 rounded-lg bg-[#003828]/10 text-[#003828] flex items-center justify-center">
+                              <div className="w-8 h-8 rounded-lg bg-[#8A302B]/10 text-[#8A302B] flex items-center justify-center">
                                 <ShieldCheck size={18} />
                               </div>
                               <span className="font-bold text-stone-900 text-base">Moderator</span>
@@ -1569,7 +1577,7 @@ export default function Volunteer() {
                                 setLibraryRole('Moderator');
                                 markTouched('libraryRole');
                               }}
-                              className="w-4 h-4 text-[#003828] focus:ring-[#003828] accent-[#003828]"
+                              className="w-4 h-4 text-[#8A302B] focus:ring-[#8A302B] accent-[#8A302B]"
                             />
                           </div>
                           <p className="text-xs text-stone-600 leading-relaxed">
@@ -1582,7 +1590,7 @@ export default function Volunteer() {
                       <label
                         className={`p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
                           libraryRole === 'Curator'
-                            ? 'border-[#003828] bg-[#003828]/5 shadow-xs'
+                            ? 'border-[#8A302B] bg-[#8A302B]/5 shadow-xs'
                             : shouldShowError('libraryRole')
                             ? 'border-red-400 bg-red-50/20 hover:border-red-500'
                             : 'border-stone-200/90 bg-white hover:border-stone-300'
@@ -1591,7 +1599,7 @@ export default function Volunteer() {
                         <div>
                           <div className="flex items-center justify-between gap-3 mb-3">
                             <div className="flex items-center gap-2">
-                              <div className="w-8 h-8 rounded-lg bg-[#003828]/10 text-[#003828] flex items-center justify-center">
+                              <div className="w-8 h-8 rounded-lg bg-[#8A302B]/10 text-[#8A302B] flex items-center justify-center">
                                 <FolderPlus size={18} />
                               </div>
                               <span className="font-bold text-stone-900 text-base">Curator</span>
@@ -1605,7 +1613,7 @@ export default function Volunteer() {
                                 setLibraryRole('Curator');
                                 markTouched('libraryRole');
                               }}
-                              className="w-4 h-4 text-[#003828] focus:ring-[#003828] accent-[#003828]"
+                              className="w-4 h-4 text-[#8A302B] focus:ring-[#8A302B] accent-[#8A302B]"
                             />
                           </div>
                           <p className="text-xs text-stone-600 leading-relaxed">
@@ -1626,7 +1634,7 @@ export default function Volunteer() {
 
               {/* Availability & Motivation */}
               <div className="space-y-4 pt-4 border-t border-stone-100">
-                <h3 className="text-[18px] font-bold text-[#003828] uppercase tracking-wider">
+                <h3 className="text-[18px] font-bold text-[#8A302B] uppercase tracking-wider">
                   Availability & Experience<span className="text-red-500">*</span>
                 </h3>
                 
@@ -1645,7 +1653,7 @@ export default function Volunteer() {
                       className={`w-full pl-4 pr-11 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs focus:outline-none appearance-none cursor-pointer ${
                         shouldShowError('availability')
                           ? 'border-red-500 ring-1 ring-red-500'
-                          : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                          : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                       }`}
                     >
                       <option value="" disabled>Select Weekly Availability</option>
@@ -1689,7 +1697,7 @@ export default function Volunteer() {
                     className={`w-full px-4 py-3.5 bg-white border rounded-xl text-stone-900 text-sm font-medium transition-all shadow-xs placeholder-stone-400 resize-none focus:outline-none ${
                       shouldShowError('motivation')
                         ? 'border-red-500 ring-1 ring-red-500'
-                        : 'border-stone-200 focus:border-[#003828] focus:ring-1 focus:ring-[#003828]'
+                        : 'border-stone-200 focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B]'
                     }`}
                   />
                   {shouldShowError('motivation') && (
@@ -1724,7 +1732,7 @@ export default function Volunteer() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#003828] text-white border border-[#003828] px-8 py-3.5 rounded-full font-bold text-sm tracking-wide hover:bg-white hover:text-[#003828] hover:border-[#003828] disabled:opacity-60 transition-all flex items-center gap-2 shadow-sm active:scale-98 cursor-pointer disabled:cursor-not-allowed"
+                  className="bg-[#8A302B] text-white border border-[#8A302B] px-8 py-3.5 rounded-full font-bold text-sm tracking-wide hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] disabled:opacity-60 transition-all flex items-center gap-2 shadow-sm active:scale-98 cursor-pointer disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -1741,8 +1749,9 @@ export default function Volunteer() {
               </div>
             </form>
           )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
