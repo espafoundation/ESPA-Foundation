@@ -1,5 +1,6 @@
 import React from 'react';
 import Hero from '../components/Hero';
+import EducationCrisisMap from '../components/EducationCrisisMap';
 import Programs from '../components/Programs';
 import Team from '../components/Team';
 import GetInvolved from '../components/GetInvolved';
@@ -17,6 +18,7 @@ export default function Home() {
       </Helmet>
       <Hero />
       <div className="flex flex-col">
+        <EducationCrisisMap />
         <Programs />
         <Team />
         <GetInvolved />
