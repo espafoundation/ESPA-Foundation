@@ -20,7 +20,7 @@ export default function MemberDetailsModal({ member, onClose }) {
         <DraggableModal className="bg-white rounded-3xl p-6 max-w-xl w-full shadow-2xl flex flex-col pointer-events-auto animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto no-scrollbar border border-stone-100" onClick={e => e.stopPropagation()}>
           <div className="flex items-center justify-between mb-6 drag-handle cursor-grab pb-4 border-b border-stone-100">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 bg-[#8A302B]/10 text-[#8A302B] rounded-2xl flex items-center justify-center font-bold text-2xl uppercase">
+              <div className="w-14 h-14 bg-[#004B36]/10 text-[#004B36] rounded-2xl flex items-center justify-center font-bold text-2xl uppercase">
                 {member.name?.charAt(0) || 'M'}
               </div>
               <div>
@@ -89,7 +89,7 @@ export default function MemberDetailsModal({ member, onClose }) {
                 <Globe className="text-stone-400 mt-0.5 shrink-0" size={18} />
                 <div>
                   <div className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">Website / Social Profile</div>
-                  <a href={displayWeb.startsWith('http') ? displayWeb : `https://${displayWeb}`} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#8A302B] hover:underline inline-flex items-center gap-1 mt-0.5">
+                  <a href={displayWeb.startsWith('http') ? displayWeb : `https://${displayWeb}`} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#004B36] hover:underline inline-flex items-center gap-1 mt-0.5">
                     {displayWeb} <ExternalLink size={12} />
                   </a>
                 </div>

@@ -21,32 +21,32 @@ function DonationModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
       {isOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
           <div 
-            className="absolute inset-0 bg-[#8A302B]/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#004B36]/60 backdrop-blur-sm"
             onClick={onClose}
           />
           <div 
-            className="relative w-full max-w-[500px] h-[500px] max-h-[90vh] bg-white rounded-3xl overflow-y-auto shadow-2xl border border-[#8A302B]/5 flex flex-col"
+            className="relative w-full max-w-[500px] h-[500px] max-h-[90vh] bg-white rounded-3xl overflow-y-auto shadow-2xl border border-[#004B36]/5 flex flex-col"
           >
-            <button onClick={onClose} className="absolute top-6 right-6 text-[#8A302B]/50 hover:text-[#8A302B] transition-colors z-10">
+            <button onClick={onClose} className="absolute top-6 right-6 text-[#004B36]/50 hover:text-[#004B36] transition-colors z-10">
               <X size={20} />
             </button>
             <div className="p-8 md:p-10 flex flex-col flex-1">
               {submitted ? (
                 <div className="text-center py-10">
-                  <div className="w-16 h-16 bg-[#8A302B] text-white rounded-full flex items-center justify-center mx-auto mb-6">
+                  <div className="w-16 h-16 bg-[#004B36] text-white rounded-full flex items-center justify-center mx-auto mb-6">
                     <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                   </div>
-                  <h3 className="font-display text-2xl font-bold mb-2 text-[#8A302B]">Thank You!</h3>
-                  <p className="text-[#8A302B]/60 mb-8">Your contribution makes a difference.</p>
-                  <button onClick={onClose} className="w-full bg-[#8A302B] text-white py-4 rounded-full font-bold border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] transition-colors">
+                  <h3 className="font-display text-2xl font-bold mb-2 text-[#004B36]">Thank You!</h3>
+                  <p className="text-[#004B36]/60 mb-8">Your contribution makes a difference.</p>
+                  <button onClick={onClose} className="w-full bg-[#004B36] text-white py-4 rounded-full font-bold border border-[#004B36] hover:bg-white hover:text-[#004B36] hover:border-[#004B36] transition-colors">
                     Close
                   </button>
                 </div>
               ) : (
                 <>
-                  <h2 className="font-display text-2xl font-bold mb-2 text-[#8A302B]">Make a Donation</h2>
-                  <p className="text-[#8A302B]/60 text-sm mb-2">Support our mission to empower communities.</p>
-                  <p className="text-[#8A302B]/80 text-xs font-semibold mb-8 p-3 bg-[#8A302B]/5 rounded-lg border border-[#8A302B]/10">
+                  <h2 className="font-display text-2xl font-bold mb-2 text-[#004B36]">Make a Donation</h2>
+                  <p className="text-[#004B36]/60 text-sm mb-2">Support our mission to empower communities.</p>
+                  <p className="text-[#004B36]/80 text-xs font-semibold mb-8 p-3 bg-[#004B36]/5 rounded-lg border border-[#004B36]/10">
                     ESPA Foundation is a registered tax-exempt non-profit organization. All donations are tax-deductible.
                   </p>
                   <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); toast.success('Donation processed!'); }} className="flex flex-col gap-6 flex-1">
@@ -56,7 +56,7 @@ function DonationModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
                           type="button" 
                           key={val} 
                           onClick={() => setAmount(val)} 
-                          className={`py-3 rounded-full border font-bold transition-all ${amount === val ? 'bg-[#8A302B] text-white border-[#8A302B]' : 'border-[#8A302B]/10 text-[#8A302B] hover:border-[#8A302B]/30'}`}
+                          className={`py-3 rounded-full border font-bold transition-all ${amount === val ? 'bg-[#004B36] text-white border-[#004B36]' : 'border-[#004B36]/10 text-[#004B36] hover:border-[#004B36]/30'}`}
                         >
                           ${val}
                         </button>
@@ -68,13 +68,13 @@ function DonationModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
                         placeholder="Custom Amount ($)" 
                         value={amount} 
                         onChange={(e) => setAmount(e.target.value)} 
-                        className="w-full px-4 py-3 rounded-xl border border-[#8A302B]/10 bg-transparent text-stone-900 focus:outline-none focus:border-[#8A302B] transition-colors"
+                        className="w-full px-4 py-3 rounded-xl border border-[#004B36]/10 bg-transparent text-stone-900 focus:outline-none focus:border-[#004B36] transition-colors"
                       />
                     </div>
                     <button 
                       type="submit" 
                       disabled={!amount} 
-                      className="mt-auto w-full bg-[#8A302B] text-white py-4 rounded-full font-bold border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="mt-auto w-full bg-[#004B36] text-white py-4 rounded-full font-bold border border-[#004B36] hover:bg-white hover:text-[#004B36] hover:border-[#004B36] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       Donate {amount ? `$${amount}` : ''}
                     </button>

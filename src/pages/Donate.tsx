@@ -12,7 +12,7 @@ const DetailRow = ({ label, value, subValue, highlight = false }: { label: strin
     setCopied(true);
     toast.success(`${label} copied!`, {
       style: {
-        background: '#8A302B',
+        background: '#004B36',
         color: '#fff',
         borderRadius: '12px'
       }
@@ -56,7 +56,7 @@ export default function Donate() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-3xl md:text-5xl font-bold text-[#8A302B] mb-6 tracking-tight"
+        className="text-3xl md:text-5xl font-bold text-[#004B36] mb-6 tracking-tight"
       >
         {title}
       </motion.h1>
@@ -93,7 +93,7 @@ export default function Donate() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="bg-[#8A302B] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
+            className="bg-[#004B36] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
           >
             <h3 className="text-2xl font-bold mb-8 border-b border-white/20 pb-4">
               Canadian Donors
@@ -114,7 +114,7 @@ export default function Donate() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="bg-[#8A302B] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
+            className="bg-[#004B36] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
           >
             <h3 className="text-2xl font-bold mb-8 border-b border-white/20 pb-4">
               UK & European Donors
@@ -135,7 +135,7 @@ export default function Donate() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="bg-[#8A302B] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
+            className="bg-[#004B36] text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col h-full"
           >
             <h3 className="text-2xl font-bold mb-8 border-b border-white/20 pb-4">
               US Donors

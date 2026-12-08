@@ -68,7 +68,7 @@ export default function ContactForm() {
         {status === 'success' ? (
           <div
             key="success"
-            className="bg-[#63201C] border border-[#8A302B]/20 p-6 rounded-2xl flex flex-col items-center justify-center text-center gap-3"
+            className="bg-[#00281c] border border-[#004B36]/20 p-6 rounded-2xl flex flex-col items-center justify-center text-center gap-3"
           >
             <CheckCircle className="text-white w-8 h-8" />
             <p className="text-white font-medium">Message sent successfully!</p>
@@ -121,10 +121,10 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="w-full bg-white text-[#8A302B] border border-white font-bold text-sm rounded-full px-4 py-3 hover:bg-[#8A302B] hover:text-white hover:border-[#8A302B] transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer shadow-sm"
+              className="w-full bg-white text-[#004B36] border border-white font-bold text-sm rounded-full px-4 py-3 hover:bg-[#004B36] hover:text-white hover:border-[#004B36] transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer shadow-sm"
             >
               {status === 'submitting' ? (
-                <div className="w-5 h-5 border-2 border-[#8A302B]/30 border-t-[#8A302B] rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-[#004B36]/30 border-t-[#004B36] rounded-full animate-spin" />
               ) : (
                 <>
                   Send Message

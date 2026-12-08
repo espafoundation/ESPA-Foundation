@@ -5,20 +5,51 @@ import { ARTISAN_PRODUCTS, ArtisanProduct, formatPkr } from '../data/products';
 import { useCart } from '../contexts/CartContext';
 
 interface ProductsSectionProps {
-  variant?: 'crimson' | 'light';
+  variant?: 'primary' | 'light' | 'crimson';
   headingAs?: 'h1' | 'h2';
+  id?: string;
 }
 
 export default function ProductsSection({
-  variant = 'crimson',
+  variant = 'primary',
   headingAs = 'h2',
+  id = 'products',
 }: ProductsSectionProps) {
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
+  const isLight = variant === 'light';
   const isCrimson = variant === 'crimson';
+  const isDarkSurface = !isLight;
   const HeadingTag = headingAs;
+
+  const sectionColorClasses = isCrimson
+    ? 'bg-[#8A302B] text-white'
+    : isLight
+    ? 'bg-white text-[#004B36]'
+    : 'bg-[#004B36] text-white';
+
+  const headingColorClass = isDarkSurface ? 'text-white' : 'text-[#004B36]';
+  const subtitleColorClass = isDarkSurface ? 'text-white/85' : 'text-[#004B36]/80';
+
+  const cardClasses = isCrimson
+    ? 'bg-[#63201C] border border-white/10 text-white shadow-sm'
+    : isLight
+    ? 'bg-white border border-[#004B36]/15 text-[#004B36] shadow-sm'
+    : 'bg-[#00281c] border border-white/10 text-white shadow-sm';
+
+  const fallbackTileClasses = isCrimson
+    ? 'bg-[#FAF6EA] text-[#8A302B]'
+    : 'bg-[#EBF5F1] text-[#004B36]';
+
+  const cardDescColorClass = isDarkSurface ? 'text-white/80' : 'text-[#004B36]/75';
+
+  const buyButtonClasses = isCrimson
+    ? 'bg-white text-[#8A302B] hover:bg-[#FAF6EA]'
+    : isLight
+    ? 'bg-[#004B36] text-white hover:bg-[#00281c]'
+    : 'bg-white text-[#004B36] hover:bg-[#EBF5F1]';
 
   const handleBuy = (product: ArtisanProduct) => {
     addToCart(product.id);
@@ -28,24 +59,18 @@ export default function ProductsSection({
 
   return (
     <section
-      id="products"
-      className={`${
-        isCrimson ? 'bg-[#8A302B] text-white' : 'bg-white text-[#8A302B]'
-      } py-16 md:py-24 transition-colors duration-300`}
+      id={id}
+      className={`${sectionColorClasses} py-16 md:py-24 transition-colors duration-300`}
     >
       <div className="max-w-6xl mx-auto px-4 md:px-16">
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
           <HeadingTag
-            className={`font-display text-3xl md:text-5xl font-bold tracking-tight mb-4 [text-wrap:balance] ${
-              isCrimson ? 'text-white' : 'text-[#8A302B]'
-            }`}
+            className={`font-display text-3xl md:text-5xl font-bold tracking-tight mb-4 [text-wrap:balance] ${headingColorClass}`}
           >
             Products
           </HeadingTag>
           <p
-            className={`font-sans text-lg md:text-xl font-normal leading-relaxed ${
-              isCrimson ? 'text-white/85' : 'text-[#8A302B]/80'
-            }`}
+            className={`font-sans text-lg md:text-xl font-normal leading-relaxed ${subtitleColorClass}`}
           >
             Beyond traditional donations, ESPA Foundation now empowers education through fair artisan commerce. Every handcrafted robe, cap, wallet, sweater, and decorative piece pays its maker directly while dedicating a percentage of every sale to our cause.
           </p>
@@ -56,11 +81,7 @@ export default function ProductsSection({
           {ARTISAN_PRODUCTS.map((product) => (
             <article
               key={product.id}
-              className={`rounded-3xl overflow-hidden flex flex-col h-full transition-transform duration-200 hover:-translate-y-0.5 ${
-                isCrimson
-                  ? 'bg-[#63201C] border border-white/10 text-white shadow-sm'
-                  : 'bg-white border border-[#8A302B]/15 text-[#8A302B] shadow-sm'
-              }`}
+              className={`rounded-3xl overflow-hidden flex flex-col h-full transition-transform duration-200 hover:-translate-y-0.5 ${cardClasses}`}
             >
               <div className="aspect-[4/3] w-full overflow-hidden bg-stone-100 relative">
                 {!failedImages[product.id] ? (
@@ -76,7 +97,7 @@ export default function ProductsSection({
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#FAF6EA] text-[#8A302B]">
+                  <div className={`w-full h-full flex flex-col items-center justify-center p-6 text-center ${fallbackTileClasses}`}>
                     <span className="font-display font-bold text-lg">{product.title}</span>
                   </div>
                 )}
@@ -93,9 +114,7 @@ export default function ProductsSection({
                 </div>
 
                 <p
-                  className={`text-sm leading-relaxed mb-6 flex-grow ${
-                    isCrimson ? 'text-white/80' : 'text-[#8A302B]/75'
-                  }`}
+                  className={`text-sm leading-relaxed mb-6 flex-grow ${cardDescColorClass}`}
                 >
                   {product.shortDesc}
                 </p>
@@ -103,11 +122,7 @@ export default function ProductsSection({
                 <button
                   type="button"
                   onClick={() => handleBuy(product)}
-                  className={`w-full py-3 px-6 rounded-full text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    isCrimson
-                      ? 'bg-white text-[#8A302B] hover:bg-[#FAF6EA]'
-                      : 'bg-[#8A302B] text-white hover:bg-[#63201C]'
-                  }`}
+                  className={`w-full py-3 px-6 rounded-full text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${buyButtonClasses}`}
                 >
                   Buy
                 </button>

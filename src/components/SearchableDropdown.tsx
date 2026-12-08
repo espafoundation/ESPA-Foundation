@@ -131,7 +131,7 @@ export default function SearchableDropdown({
             : error
             ? 'border-red-500 ring-1 ring-red-500 text-stone-900 cursor-pointer'
             : isOpen
-            ? 'border-[#8A302B] ring-1 ring-[#8A302B] text-stone-900 cursor-pointer'
+            ? 'border-[#004B36] ring-1 ring-[#004B36] text-stone-900 cursor-pointer'
             : 'border-stone-200 hover:border-stone-300 text-stone-900 cursor-pointer'
         }`}
       >
@@ -143,7 +143,7 @@ export default function SearchableDropdown({
         <ChevronDown 
           size={18} 
           className={`shrink-0 text-stone-400 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-[#8A302B]' : ''
+            isOpen ? 'rotate-180 text-[#004B36]' : ''
           }`} 
         />
       </button>
@@ -164,7 +164,7 @@ export default function SearchableDropdown({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full pl-9 pr-8 py-2 bg-white border border-stone-200 rounded-lg text-xs sm:text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#8A302B] focus:ring-1 focus:ring-[#8A302B] transition-all"
+                className="w-full pl-9 pr-8 py-2 bg-white border border-stone-200 rounded-lg text-xs sm:text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-[#004B36] focus:ring-1 focus:ring-[#004B36] transition-all"
               />
               {searchQuery && (
                 <button
@@ -196,13 +196,13 @@ export default function SearchableDropdown({
                     onClick={() => handleSelect(option.value)}
                     className={`w-full px-3.5 py-2.5 text-left text-xs sm:text-sm rounded-lg flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#8A302B]/10 text-[#8A302B] font-semibold'
-                        : 'text-stone-700 hover:bg-[#8A302B]/5 hover:text-[#8A302B]'
+                        ? 'bg-[#004B36]/10 text-[#004B36] font-semibold'
+                        : 'text-stone-700 hover:bg-[#004B36]/5 hover:text-[#004B36]'
                     }`}
                   >
                     <span className="truncate">{option.label}</span>
                     {isSelected && (
-                      <Check size={16} className="text-[#8A302B] shrink-0" strokeWidth={2.5} />
+                      <Check size={16} className="text-[#004B36] shrink-0" strokeWidth={2.5} />
                     )}
                   </button>
                 );
@@ -216,7 +216,7 @@ export default function SearchableDropdown({
                   <button
                     type="button"
                     onClick={() => handleSelect('Other / Not Listed')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8A302B] text-white text-xs font-semibold border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#004B36] text-white text-xs font-semibold border border-[#004B36] hover:bg-white hover:text-[#004B36] hover:border-[#004B36] transition-colors cursor-pointer"
                   >
                     Select "{customOptionLabel}"
                   </button>

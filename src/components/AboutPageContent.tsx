@@ -6,7 +6,7 @@ export default function AboutPageContent() {
     <div id="about-page-content" className="bg-white transition-colors duration-300">
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
-          <h1 className="font-display text-3xl md:text-5xl font-bold text-[#8A302B] tracking-tight">
+          <h1 className="font-display text-3xl md:text-5xl font-bold text-[#004B36] tracking-tight">
             <EditableText id="about_page_title" defaultText="About Us" as="span" />
           </h1>
         </div>
@@ -14,7 +14,7 @@ export default function AboutPageContent() {
 
       <section className="pt-2 pb-12 md:pt-4 md:pb-20 bg-white">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
-          <div className="font-sans text-lg md:text-xl font-normal text-[#8A302B]/80 leading-relaxed text-justify flex flex-col gap-8">
+          <div className="font-sans text-lg md:text-xl font-normal text-[#004B36]/80 leading-relaxed text-justify flex flex-col gap-8">
           <p>
             <EditableText 
               id="about_page_p1" 

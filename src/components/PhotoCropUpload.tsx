@@ -171,7 +171,7 @@ export default function PhotoCropUpload({
             <img
               src={value}
               alt="Profile preview"
-              className="w-20 h-20 rounded-2xl object-cover border-2 border-[#8A302B]/20"
+              className="w-20 h-20 rounded-2xl object-cover border-2 border-[#004B36]/20"
             />
           </div>
 
@@ -227,10 +227,10 @@ export default function PhotoCropUpload({
           className={`border-2 border-dashed rounded-2xl p-5 min-h-[116px] transition-all cursor-pointer flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left ${
             error
               ? 'border-red-400 bg-red-50/20 hover:border-red-500'
-              : 'border-stone-200 bg-stone-50/60 hover:bg-white hover:border-[#8A302B]/40 hover:shadow-xs'
+              : 'border-stone-200 bg-stone-50/60 hover:bg-white hover:border-[#004B36]/40 hover:shadow-xs'
           }`}
         >
-          <div className="w-20 h-20 rounded-2xl bg-white border border-stone-200 flex items-center justify-center text-stone-400 shrink-0 shadow-2xs group-hover:text-[#8A302B]">
+          <div className="w-20 h-20 rounded-2xl bg-white border border-stone-200 flex items-center justify-center text-stone-400 shrink-0 shadow-2xs group-hover:text-[#004B36]">
             <ImageIcon size={30} />
           </div>
           <div className="space-y-1 flex-1 text-center sm:text-left">
@@ -324,7 +324,7 @@ export default function PhotoCropUpload({
                   step={0.05}
                   value={zoom}
                   onChange={(e) => setZoom(Number(e.target.value))}
-                  className="w-full accent-[#8A302B] cursor-pointer"
+                  className="w-full accent-[#004B36] cursor-pointer"
                   aria-label="Zoom Level"
                 />
                 <button
@@ -361,7 +361,7 @@ export default function PhotoCropUpload({
                   type="button"
                   onClick={handleSaveCrop}
                   disabled={isProcessing}
-                  className="px-5 py-2 text-xs font-bold text-white bg-[#8A302B] hover:bg-[#00281c] border border-[#8A302B] rounded-xl transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-bold text-white bg-[#004B36] hover:bg-[#00281c] border border-[#004B36] rounded-xl transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-xs disabled:opacity-50"
                 >
                   <Check size={14} strokeWidth={2.5} />
                   {isProcessing ? 'Processing...' : 'Crop'}

@@ -16,8 +16,8 @@ export default function ContactUs() {
 
       <section className="pt-16 md:pt-20 pb-8 px-6 bg-white">
         <div className="max-w-2xl w-full mx-auto text-center">
-          <h1 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-[#8A302B] mb-6">Contact Us</h1>
-          <p className="font-sans text-xl font-normal text-[#8A302B]/70 leading-relaxed">
+          <h1 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-[#004B36] mb-6">Contact Us</h1>
+          <p className="font-sans text-xl font-normal text-[#004B36]/70 leading-relaxed">
             Have questions or want to get involved? We'd love to hear from you.
           </p>
         </div>
@@ -25,7 +25,7 @@ export default function ContactUs() {
 
       <section className="pt-4 pb-20 px-6 bg-white">
         <div className="max-w-2xl w-full mx-auto">
-          <div className="bg-[#8A302B] p-8 rounded-3xl border border-[#8A302B]/10 text-left shadow-lg">
+          <div className="bg-[#004B36] p-8 rounded-3xl border border-[#004B36]/10 text-left shadow-lg">
           <form className="flex flex-col gap-6" onSubmit={async (e) => {
             e.preventDefault();
             const form = e.currentTarget;
@@ -96,7 +96,7 @@ export default function ContactUs() {
                 />
               </div>
             ) : null}
-            <button type="submit" className="w-full bg-white text-[#8A302B] border border-white py-4 rounded-full font-bold hover:bg-[#8A302B] hover:text-white hover:border-[#8A302B] transition-all mt-2 cursor-pointer shadow-md">
+            <button type="submit" className="w-full bg-white text-[#004B36] border border-white py-4 rounded-full font-bold hover:bg-[#004B36] hover:text-white hover:border-[#004B36] transition-all mt-2 cursor-pointer shadow-md">
               Send Message
             </button>
           </form>

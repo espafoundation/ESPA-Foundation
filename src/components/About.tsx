@@ -1,31 +1,31 @@
 import EditableText from './EditableText';
 
 interface AboutProps {
-  variant?: 'crimson' | 'light';
+  variant?: 'primary' | 'light';
 }
 
 export default function About({ variant = 'light' }: AboutProps) {
-  const isCrimson = variant === 'crimson';
+  const isPrimary = variant === 'primary';
 
   return (
     <section
       id="about"
       className={`${
-        isCrimson ? 'bg-[#8A302B] text-white' : 'bg-white text-[#8A302B]'
+        isPrimary ? 'bg-[#004B36] text-white' : 'bg-white text-[#004B36]'
       } py-12 md:py-20 transition-colors duration-300`}
     >
       <div className="max-w-4xl mx-auto px-6 md:px-12">
         <div className="text-center mb-10 md:mb-14">
           <h1
             className={`font-display text-3xl md:text-5xl font-bold tracking-tight ${
-              isCrimson ? 'text-white' : 'text-[#8A302B]'
+              isPrimary ? 'text-white' : 'text-[#004B36]'
             }`}
           >
             <EditableText id="mission_title_new" defaultText="Our Mission" as="span" />
           </h1>
           <p
             className={`mt-4 text-lg md:text-xl font-normal max-w-2xl mx-auto ${
-              isCrimson ? 'text-white/80' : 'text-[#8A302B]/70'
+              isPrimary ? 'text-white/80' : 'text-[#004B36]/70'
             }`}
           >
             Expanding access to education in northern Pakistan while sustaining local livelihoods through traditional craftsmanship.
@@ -34,7 +34,7 @@ export default function About({ variant = 'light' }: AboutProps) {
 
         <div
           className={`font-sans text-lg md:text-xl font-normal leading-relaxed text-justify flex flex-col gap-8 ${
-            isCrimson ? 'text-white/80' : 'text-[#8A302B]/80'
+            isPrimary ? 'text-white/80' : 'text-[#004B36]/80'
           }`}
         >
           <p>

@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { CheckCircle, ShieldCheck, HeartHandshake, Globe, ArrowLeft, Share2, Mail, Calendar, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
-import TealBorderDivider from '../components/TealBorderDivider';
 
 export default function PublicProfile() {
   const { id } = useParams<{ id: string }>();
@@ -70,14 +69,14 @@ export default function PublicProfile() {
           <div className="mb-6 flex items-center justify-between">
             <Link 
               to="/" 
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#8A302B] hover:text-[#8A302B]/70 transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#004B36] hover:text-[#004B36]/70 transition-colors"
             >
               <ArrowLeft size={16} />
               Back to Home
             </Link>
             <button
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-stone-200 rounded-full text-xs font-semibold text-stone-700 hover:text-[#8A302B] hover:border-[#8A302B] transition-colors shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-stone-200 rounded-full text-xs font-semibold text-stone-700 hover:text-[#004B36] hover:border-[#004B36] transition-colors shadow-2xs"
             >
               <Share2 size={13} />
               Share Profile
@@ -87,9 +86,9 @@ export default function PublicProfile() {
           {/* Profile Card */}
           <div className="bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden">
             {/* Header Banner */}
-            <div className="bg-gradient-to-r from-[#8A302B] to-[#63201C] h-32 relative px-8 flex items-end">
+            <div className="bg-gradient-to-r from-[#004B36] to-[#00281c] h-32 relative px-8 flex items-end">
               <div className="absolute -bottom-12 left-8">
-                <div className="w-24 h-24 rounded-2xl bg-white border-4 border-white shadow-md flex items-center justify-center text-3xl font-bold text-[#8A302B] bg-stone-100 uppercase">
+                <div className="w-24 h-24 rounded-2xl bg-white border-4 border-white shadow-md flex items-center justify-center text-3xl font-bold text-[#004B36] bg-stone-100 uppercase">
                   {member.name?.charAt(0) || 'E'}
                 </div>
               </div>
@@ -100,7 +99,7 @@ export default function PublicProfile() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h1 className="text-2xl font-bold text-stone-900">{member.name}</h1>
-                    <span title="Verified Member" className="text-[#8A302B]">
+                    <span title="Verified Member" className="text-[#004B36]">
                       <CheckCircle size={20} className="fill-emerald-50 text-emerald-600" />
                     </span>
                   </div>
@@ -119,7 +118,7 @@ export default function PublicProfile() {
 
                 <button
                   onClick={handleCopyLink}
-                  className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 bg-[#8A302B] text-white rounded-xl text-xs font-bold hover:bg-[#63201C] transition-colors shadow-xs"
+                  className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 bg-[#004B36] text-white rounded-xl text-xs font-bold hover:bg-[#00281c] transition-colors shadow-xs"
                 >
                   <Share2 size={14} />
                   Copy Profile Link
@@ -129,7 +128,7 @@ export default function PublicProfile() {
               {/* Member Details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6">
                 <div className="flex items-center gap-3 p-3.5 bg-stone-50 rounded-xl border border-stone-100">
-                  <ShieldCheck size={20} className="text-[#8A302B] shrink-0" />
+                  <ShieldCheck size={20} className="text-[#004B36] shrink-0" />
                   <div>
                     <p className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">Affiliation</p>
                     <p className="text-sm font-bold text-stone-900">ESPA Foundation & Digital Library</p>
@@ -137,7 +136,7 @@ export default function PublicProfile() {
                 </div>
 
                 <div className="flex items-center gap-3 p-3.5 bg-stone-50 rounded-xl border border-stone-100">
-                  <Calendar size={20} className="text-[#8A302B] shrink-0" />
+                  <Calendar size={20} className="text-[#004B36] shrink-0" />
                   <div>
                     <p className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">Member Since</p>
                     <p className="text-sm font-bold text-stone-900">
@@ -147,7 +146,7 @@ export default function PublicProfile() {
                 </div>
 
                 <div className="flex items-center gap-3 p-3.5 bg-stone-50 rounded-xl border border-stone-100">
-                  <MapPin size={20} className="text-[#8A302B] shrink-0" />
+                  <MapPin size={20} className="text-[#004B36] shrink-0" />
                   <div>
                     <p className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">Location</p>
                     <p className="text-sm font-bold text-stone-900">
@@ -157,7 +156,7 @@ export default function PublicProfile() {
                 </div>
 
                 <div className="flex items-center gap-3 p-3.5 bg-stone-50 rounded-xl border border-stone-100">
-                  <Mail size={20} className="text-[#8A302B] shrink-0" />
+                  <Mail size={20} className="text-[#004B36] shrink-0" />
                   <div>
                     <p className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">Contact</p>
                     <p className="text-sm font-bold text-stone-900 truncate">{member.email}</p>
@@ -166,8 +165,8 @@ export default function PublicProfile() {
               </div>
 
               {/* Mission Box */}
-              <div className="p-5 bg-[#8A302B]/5 rounded-2xl border border-[#8A302B]/15">
-                <h2 className="text-sm font-bold text-[#8A302B] mb-1">Empowering Communities Through Education</h2>
+              <div className="p-5 bg-[#004B36]/5 rounded-2xl border border-[#004B36]/15">
+                <h2 className="text-sm font-bold text-[#004B36] mb-1">Empowering Communities Through Education</h2>
                 <p className="text-xs text-stone-600 leading-relaxed">
                   As an active {member.role}, {member.name} supports ESPA Foundation's global initiatives to bridge educational divides, support digital library curation, and champion youth development.
                 </p>
@@ -177,9 +176,7 @@ export default function PublicProfile() {
         </div>
       </section>
 
-      <TealBorderDivider />
-
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white border-t border-[#004B36]/10">
         <div className="max-w-3xl mx-auto">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-stone-50 rounded-2xl border border-stone-200">
             <div>
@@ -189,13 +186,13 @@ export default function PublicProfile() {
             <div className="flex items-center gap-2">
               <Link
                 to="/volunteer"
-                className="px-4 py-2 bg-[#8A302B] text-white rounded-xl text-xs font-bold hover:bg-[#63201C] transition-colors"
+                className="px-4 py-2 bg-[#004B36] text-white rounded-xl text-xs font-bold hover:bg-[#00281c] transition-colors"
               >
                 Volunteer Now
               </Link>
               <Link
                 to="/ambassador"
-                className="px-4 py-2 bg-white text-[#8A302B] border border-stone-200 rounded-xl text-xs font-bold hover:bg-stone-50 transition-colors"
+                className="px-4 py-2 bg-white text-[#004B36] border border-stone-200 rounded-xl text-xs font-bold hover:bg-stone-50 transition-colors"
               >
                 Ambassador Program
               </Link>

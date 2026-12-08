@@ -8,11 +8,11 @@ export default function JoinMission() {
 
   return (
     <section id="join-mission" className="bg-white transition-colors duration-300 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto text-center bg-[#8A302B]/5 rounded-3xl p-6 md:p-12 border border-[#8A302B]/10">
-        <h2 className="font-display text-3xl md:text-5xl font-bold text-[#8A302B] tracking-tight mb-2 md:mb-3">
+      <div className="max-w-7xl mx-auto text-center bg-[#004B36]/5 rounded-3xl p-6 md:p-12 border border-[#004B36]/10">
+        <h2 className="font-display text-3xl md:text-5xl font-bold text-[#004B36] tracking-tight mb-2 md:mb-3">
           <EditableText id="join_mission_title" defaultText="Join Our Mission" as="span" />
         </h2>
-        <div className="font-sans text-lg md:text-xl text-[#8A302B]/80 mb-10 max-w-2xl mx-auto text-justify">
+        <div className="font-sans text-lg md:text-xl text-[#004B36]/80 mb-10 max-w-2xl mx-auto text-justify">
           <EditableText 
             id="join_mission_desc" 
             defaultText="Interested in volunteering with the ESPA Foundation? We'd love to have you on board to help make education accessible to all." 
@@ -29,7 +29,7 @@ export default function JoinMission() {
               sessionStorage.setItem('espa_scroll_/', window.scrollY.toString());
             } catch (e) {}
           }}
-          className="inline-block bg-[#8A302B] text-white border border-[#8A302B] px-10 py-4 rounded-full font-bold text-sm tracking-wide hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] transition-all shadow-sm cursor-pointer"
+          className="inline-block bg-[#004B36] text-white border border-[#004B36] px-10 py-4 rounded-full font-bold text-sm tracking-wide hover:bg-white hover:text-[#004B36] hover:border-[#004B36] transition-all shadow-sm cursor-pointer"
         >
           Volunteer With Us
         </Link>

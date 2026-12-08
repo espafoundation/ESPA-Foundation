@@ -3,18 +3,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #8A302B;
-  --color-primary-hover: #63201C;
-  --color-primary-dark: #63201C;
-  --color-primary-light: #F9ECEB;
+  --color-primary: #004B36;
+  --color-primary-hover: #00281c;
+  --color-primary-dark: #00281c;
+  --color-primary-light: #EBF5F1;
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-urdu: "Noto Nastaliq Urdu", serif;
 }
 
 :root {
-  --primary: #8A302B;
-  --primary-hover: #63201C;
+  --primary: #004B36;
+  --primary-hover: #00281c;
 }
 
 html {

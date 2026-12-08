@@ -71,7 +71,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
           <button 
             key={tab}
             onClick={() => setSettingsTab(tab)}
-            className={`px-5 py-2.5 font-semibold text-sm rounded-full transition-colors whitespace-nowrap ${settingsTab === tab ? 'bg-[#8A302B] text-white shadow-sm' : 'bg-stone-100 text-stone-600 hover:text-stone-900 hover:bg-stone-200'}`}
+            className={`px-5 py-2.5 font-semibold text-sm rounded-full transition-colors whitespace-nowrap ${settingsTab === tab ? 'bg-[#004B36] text-white shadow-sm' : 'bg-stone-100 text-stone-600 hover:text-stone-900 hover:bg-stone-200'}`}
           >
             {tab === 'profile' ? 'Profile Info' : tab === 'security' ? 'Security' : tab === 'data' ? 'Data' : tab === 'funds' ? 'Funds' : 'System Actions'}
           </button>
@@ -83,11 +83,11 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="bg-white rounded-3xl border border-stone-200/60 shadow-sm p-8 flex flex-col h-full">
             <h2 className="text-lg font-bold text-stone-900 mb-6 border-b border-stone-100 pb-4 flex items-center gap-2">
-                <User size={20} className="text-[#8A302B]" /> Profile
+                <User size={20} className="text-[#004B36]" /> Profile
             </h2>
             <div className="flex-1 flex flex-col gap-6">
                 <div className="flex flex-col sm:flex-row items-center gap-6">
-                    <div className="w-24 h-24 rounded-full bg-[#8A302B] text-white flex items-center justify-center font-bold text-3xl shadow-sm border-4 border-stone-50 shrink-0 relative overflow-hidden group">
+                    <div className="w-24 h-24 rounded-full bg-[#004B36] text-white flex items-center justify-center font-bold text-3xl shadow-sm border-4 border-stone-50 shrink-0 relative overflow-hidden group">
                         {currentUser.avatar ? (
                             <img src={currentUser.avatar} alt="Profile" className="w-full h-full object-cover" />
                         ) : (
@@ -167,10 +167,10 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                                                     e.currentTarget.blur();
                                                 }
                                             }}
-                                            className="w-full px-4 py-2.5 rounded-xl border border-[#8A302B]/40 focus:outline-none focus:ring-2 focus:ring-[#8A302B] font-semibold text-stone-900 bg-white" 
+                                            className="w-full px-4 py-2.5 rounded-xl border border-[#004B36]/40 focus:outline-none focus:ring-2 focus:ring-[#004B36] font-semibold text-stone-900 bg-white" 
                                             placeholder="Enter full name"
                                         />
-                                        <p className="text-[11px] text-[#8A302B] font-medium mt-1">
+                                        <p className="text-[11px] text-[#004B36] font-medium mt-1">
                                             Master Admin privilege: You are authorized to change your name.
                                         </p>
                                     </div>
@@ -211,7 +211,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                                 showToast('Email address updated', 'success');
                                 addLog(`Email updated for ${currentUser.name}`);
                             }
-                        }} className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#8A302B] font-medium text-stone-800" placeholder="Enter email address" />
+                        }} className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#004B36] font-medium text-stone-800" placeholder="Enter email address" />
                     </div>
                     <div>
                         <label className="text-xs font-bold text-stone-500 uppercase tracking-wider mb-1 block">Phone Number</label>
@@ -223,7 +223,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                                 showToast('Phone number updated', 'success');
                                 addLog(`Phone number updated for ${currentUser.name}`);
                             }
-                        }} className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#8A302B] font-medium text-stone-800" placeholder="+1 (555) 000-0000" />
+                        }} className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#004B36] font-medium text-stone-800" placeholder="+1 (555) 000-0000" />
                     </div>
                 </div>
             </div>
@@ -235,7 +235,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="bg-white rounded-3xl border border-stone-200/60 shadow-sm p-8 flex flex-col h-full">
             <h2 className="text-lg font-bold text-stone-900 mb-6 border-b border-stone-100 pb-4 flex items-center gap-2">
-                <Shield size={20} className="text-[#8A302B]" /> Security
+                <Shield size={20} className="text-[#004B36]" /> Security
             </h2>
             <div className="space-y-4 flex-1">
                 <div>
@@ -248,7 +248,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                   <div className="space-y-3 pl-6 border-l-2 border-stone-100">
                     <div className="flex items-center justify-between p-3 rounded-xl border border-stone-100 bg-stone-50/50">
                       <div className="flex items-center gap-3">
-                        <Mail size={18} className={twoFactorConfig.emailEnabled ? "text-[#8A302B]" : "text-stone-400"} />
+                        <Mail size={18} className={twoFactorConfig.emailEnabled ? "text-[#004B36]" : "text-stone-400"} />
                         <div>
                           <p className="font-semibold text-sm text-stone-800">Email Verification</p>
                           <p className="text-xs text-stone-500">Receive codes via email</p>
@@ -293,7 +293,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                     </div>
                     <div className="flex items-center justify-between p-3 rounded-xl border border-stone-100 bg-stone-50/50">
                       <div className="flex items-center gap-3">
-                        <Smartphone size={18} className={twoFactorConfig.authEnabled ? "text-[#8A302B]" : "text-stone-400"} />
+                        <Smartphone size={18} className={twoFactorConfig.authEnabled ? "text-[#004B36]" : "text-stone-400"} />
                         <div>
                           <p className="font-semibold text-sm text-stone-800">Authenticator App</p>
                           <p className="text-xs text-stone-500">Use Google/Microsoft Authenticator</p>
@@ -350,7 +350,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 pointer-events-none">
                       <DraggableModal className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl flex flex-col animate-in zoom-in-95 duration-200 pointer-events-auto" onClick={e => e.stopPropagation()}>
                         <h3 className="text-xl font-bold text-stone-900 mb-6 flex items-center gap-2">
-                          <Shield className="text-[#8A302B]" size={24} /> Change Password
+                          <Shield className="text-[#004B36]" size={24} /> Change Password
                         </h3>
                         
                         <div className="space-y-4">
@@ -360,7 +360,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                               type="password" 
                               value={oldPassword}
                               onChange={(e) => setOldPassword(e.target.value)}
-                              className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#8A302B]"
+                              className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#004B36]"
                               placeholder="Enter current password"
                             />
                           </div>
@@ -370,7 +370,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                               type="password" 
                               value={newPassword}
                               onChange={(e) => setNewPassword(e.target.value)}
-                              className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#8A302B]"
+                              className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#004B36]"
                               placeholder="Enter new password"
                             />
                           </div>
@@ -380,7 +380,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                               type="password" 
                               value={confirmPassword}
                               onChange={(e) => setConfirmPassword(e.target.value)}
-                              className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#8A302B]"
+                              className="w-full px-4 py-3 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#004B36]"
                               placeholder="Confirm new password"
                             />
                           </div>
@@ -393,7 +393,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                                 handlePasswordChange();
                                 setIsChangingPassword(false);
                             }} 
-                            className="px-6 py-2.5 bg-[#8A302B] border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] text-white rounded-full font-semibold flex items-center gap-2 transition-colors text-sm"
+                            className="px-6 py-2.5 bg-[#004B36] border border-[#004B36] hover:bg-white hover:text-[#004B36] hover:border-[#004B36] text-white rounded-full font-semibold flex items-center gap-2 transition-colors text-sm"
                           >
                             <Save size={16} /> Update
                           </button>
@@ -412,7 +412,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
           <div className="bg-white rounded-3xl p-8 shadow-sm border border-stone-200 col-span-1 lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center">
-                <Archive className="text-[#8A302B]" size={20} />
+                <Archive className="text-[#004B36]" size={20} />
               </div>
               <div>
                 <h2 className="text-xl font-bold text-stone-900">Universal Data Management</h2>
@@ -423,7 +423,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
                 <label className="text-xs font-bold text-stone-500 uppercase tracking-wider block">Data Section</label>
-                <select id="data-section-select" className="w-full px-4 py-2.5 rounded-full border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#8A302B] font-medium text-stone-800 bg-white">
+                <select id="data-section-select" className="w-full px-4 py-2.5 rounded-full border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#004B36] font-medium text-stone-800 bg-white">
                   <option value="entire">Entire System Data (All Sections)</option>
                   <option value="espa_users">All Members</option>
                   <option value="role_General Member">General Committee</option>
@@ -511,7 +511,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                   <Archive size={18} /> Export
                 </button>
                 
-                <label className="px-6 py-2.5 bg-[#8A302B] border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B] text-white rounded-full font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer flex-1">
+                <label className="px-6 py-2.5 bg-[#004B36] border border-[#004B36] hover:bg-white hover:text-[#004B36] hover:border-[#004B36] text-white rounded-full font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer flex-1">
                   <Upload size={18} /> Import
                   <input type="file" className="hidden" accept=".csv,.json" onChange={(e) => {
                       const file = e.target.files[0];
@@ -630,7 +630,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
           <div className="bg-white rounded-3xl border border-stone-200/60 shadow-sm p-8 col-span-1 lg:col-span-2">
             <h2 className="text-lg font-bold text-stone-900 mb-6 border-b border-stone-100 pb-4 flex items-center gap-2">
-                <Wallet size={20} className="text-[#8A302B]" /> Funds Management
+                <Wallet size={20} className="text-[#004B36]" /> Funds Management
             </h2>
             <p className="text-stone-500 text-sm mb-6">Manage recent transactions and remove accidental entries.</p>
             
@@ -644,7 +644,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                                     <p className="text-xs text-stone-500 mt-1">{new Date(tx.date || tx.timestamp).toLocaleString()}</p>
                                 </div>
                                 <div className="flex items-center gap-4">
-                                    <span className={`font-bold ${tx.type === 'donation' ? 'text-[#8A302B]' : 'text-red-600'}`}>
+                                    <span className={`font-bold ${tx.type === 'donation' ? 'text-[#004B36]' : 'text-red-600'}`}>
                                         {tx.type === 'donation' ? '+' : '-'}{tx.currency === 'USD' ? '$' : 'Rs'} {(tx.amount || 0).toLocaleString()}
                                     </span>
                                     <button 
@@ -695,16 +695,16 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
         {settingsTab === 'system' && (
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div onClick={() => (onNavigate || setActiveTab)('activity')} className="bg-white rounded-3xl border border-stone-200/60 shadow-sm p-8 flex flex-col hover:border-[#8A302B] hover:shadow-md transition-all cursor-pointer group">
-                <div className="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#8A302B]/10 transition-colors">
-                  <Activity size={24} className="text-stone-600 group-hover:text-[#8A302B] transition-colors" />
+              <div onClick={() => (onNavigate || setActiveTab)('activity')} className="bg-white rounded-3xl border border-stone-200/60 shadow-sm p-8 flex flex-col hover:border-[#004B36] hover:shadow-md transition-all cursor-pointer group">
+                <div className="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#004B36]/10 transition-colors">
+                  <Activity size={24} className="text-stone-600 group-hover:text-[#004B36] transition-colors" />
                 </div>
                 <h3 className="text-xl font-bold text-stone-900 mb-2">Activity Log</h3>
                 <p className="text-sm text-stone-500 font-medium">View a detailed system-wide audit trail of all actions performed by users.</p>
               </div>
-              <div onClick={() => (onNavigate || setActiveTab)('archives')} className="bg-white rounded-3xl border border-stone-200/60 shadow-sm p-8 flex flex-col hover:border-[#8A302B] hover:shadow-md transition-all cursor-pointer group">
-                <div className="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#8A302B]/10 transition-colors">
-                  <Archive size={24} className="text-stone-600 group-hover:text-[#8A302B] transition-colors" />
+              <div onClick={() => (onNavigate || setActiveTab)('archives')} className="bg-white rounded-3xl border border-stone-200/60 shadow-sm p-8 flex flex-col hover:border-[#004B36] hover:shadow-md transition-all cursor-pointer group">
+                <div className="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#004B36]/10 transition-colors">
+                  <Archive size={24} className="text-stone-600 group-hover:text-[#004B36] transition-colors" />
                 </div>
                 <h3 className="text-xl font-bold text-stone-900 mb-2">System Archives</h3>
                 <p className="text-sm text-stone-500 font-medium">Access and restore previously deleted or archived system records.</p>
@@ -737,8 +737,8 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
             <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 pointer-events-none">
               <DraggableModal className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl flex flex-col animate-in zoom-in-95 duration-200 pointer-events-auto" onClick={e => e.stopPropagation()}>
               <div className="text-center mb-6">
-                <div className="w-16 h-16 bg-[#8A302B]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Mail size={32} className="text-[#8A302B]" />
+                <div className="w-16 h-16 bg-[#004B36]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Mail size={32} className="text-[#004B36]" />
                 </div>
                 <h3 className="text-2xl font-bold text-stone-900">Verify Email</h3>
                 <p className="text-sm text-stone-500 mt-2">Enter the 6-digit session code sent to your email address to activate 2FA.</p>
@@ -750,7 +750,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                   maxLength={6}
                   value={verificationCode}
                   onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, ''))}
-                  className="w-full px-4 py-3 text-center tracking-[1em] font-mono text-2xl border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8A302B]"
+                  className="w-full px-4 py-3 text-center tracking-[1em] font-mono text-2xl border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004B36]"
                   placeholder="••••••"
                   autoFocus
                 />
@@ -799,7 +799,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                       setVerificationError(err.message || 'Verification failed.');
                     }
                   }}
-                  className="flex-1 px-4 py-3 font-semibold rounded-full transition-colors bg-[#8A302B] text-white border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B]"
+                  className="flex-1 px-4 py-3 font-semibold rounded-full transition-colors bg-[#004B36] text-white border border-[#004B36] hover:bg-white hover:text-[#004B36] hover:border-[#004B36]"
                 >
                   Activate
                 </button>
@@ -815,8 +815,8 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
             <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 pointer-events-none">
               <DraggableModal className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl flex flex-col animate-in zoom-in-95 duration-200 pointer-events-auto" onClick={e => e.stopPropagation()}>
               <div className="text-center mb-6">
-                <div className="w-16 h-16 bg-[#8A302B]/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Smartphone size={32} className="text-[#8A302B]" />
+                <div className="w-16 h-16 bg-[#004B36]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Smartphone size={32} className="text-[#004B36]" />
                 </div>
                 <h3 className="text-2xl font-bold text-stone-900">Configure Authenticator</h3>
                 <p className="text-sm text-stone-500 mt-2">Scan the QR code below with Google or Microsoft Authenticator, then insert the time-session code to activate 2FA.</p>
@@ -834,7 +834,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                   maxLength={6}
                   value={verificationCode}
                   onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, ''))}
-                  className="w-full px-4 py-3 text-center tracking-[1em] font-mono text-2xl border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8A302B]"
+                  className="w-full px-4 py-3 text-center tracking-[1em] font-mono text-2xl border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004B36]"
                   placeholder="••••••"
                 />
                 {verificationError && <p className="text-red-500 text-xs mt-2 text-center">{verificationError}</p>}
@@ -873,7 +873,7 @@ export default function SettingsView({ currentUser, setCurrentUser, globalUsers,
                       setVerificationError('Please enter a valid 6-digit code');
                     }
                   }} 
-                  className="flex-1 px-4 py-3 font-semibold rounded-full transition-colors bg-[#8A302B] text-white border border-[#8A302B] hover:bg-white hover:text-[#8A302B] hover:border-[#8A302B]"
+                  className="flex-1 px-4 py-3 font-semibold rounded-full transition-colors bg-[#004B36] text-white border border-[#004B36] hover:bg-white hover:text-[#004B36] hover:border-[#004B36]"
                 >
                   Activate
                 </button>

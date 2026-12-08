@@ -18,29 +18,29 @@ export default function OurMission() {
       <About variant="light" />
 
       <section className="pb-16 md:pb-24 px-6 md:px-12 bg-white">
-        <div className="max-w-4xl mx-auto pt-10 border-t border-[#8A302B]/15">
+        <div className="max-w-4xl mx-auto pt-10 border-t border-[#004B36]/15">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            <div className="p-6 rounded-2xl border border-[#8A302B]/12 bg-[#FAF6EA]/45">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#8A302B]/65 mb-2">
+            <div className="p-6 rounded-2xl border border-[#004B36]/12 bg-[#EBF5F1]/45">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#004B36]/65 mb-2">
                 01. Fair Artisan Pay
               </div>
-              <p className="text-sm text-[#8A302B]/80 leading-relaxed">
+              <p className="text-sm text-[#004B36]/80 leading-relaxed">
                 Local weavers, knitters, and woodcarvers receive 60% of every sale directly for their traditional craftsmanship.
               </p>
             </div>
-            <div className="p-6 rounded-2xl border border-[#8A302B]/12 bg-[#FAF6EA]/45">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#8A302B]/65 mb-2">
+            <div className="p-6 rounded-2xl border border-[#004B36]/12 bg-[#EBF5F1]/45">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#004B36]/65 mb-2">
                 02. Dedicated Cause Share
               </div>
-              <p className="text-sm text-[#8A302B]/80 leading-relaxed">
+              <p className="text-sm text-[#004B36]/80 leading-relaxed">
                 30% of every product order is dedicated directly to ESPA Foundation scholarships and library development.
               </p>
             </div>
-            <div className="p-6 rounded-2xl border border-[#8A302B]/12 bg-[#FAF6EA]/45">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#8A302B]/65 mb-2">
+            <div className="p-6 rounded-2xl border border-[#004B36]/12 bg-[#EBF5F1]/45">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#004B36]/65 mb-2">
                 03. Direct Donations
               </div>
-              <p className="text-sm text-[#8A302B]/80 leading-relaxed">
+              <p className="text-sm text-[#004B36]/80 leading-relaxed">
                 Traditional direct donations remain open for supporters who wish to fund scholarships and school libraries directly.
               </p>
             </div>
@@ -48,14 +48,14 @@ export default function OurMission() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              to="/products"
-              className="px-7 py-3.5 rounded-full bg-[#8A302B] text-white text-sm font-semibold hover:bg-[#63201C] transition-colors whitespace-nowrap shrink-0"
+              to="/campaigns/heritage-to-opportunities"
+              className="px-7 py-3.5 rounded-full bg-[#004B36] text-white text-sm font-semibold hover:bg-[#00281c] transition-colors whitespace-nowrap shrink-0"
             >
-              Explore Artisan Products
+              Explore Heritage to Opportunities
             </Link>
             <Link
               to="/donate"
-              className="px-7 py-3.5 rounded-full bg-white text-[#8A302B] border border-[#8A302B] text-sm font-semibold hover:bg-[#8A302B] hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="px-7 py-3.5 rounded-full bg-white text-[#004B36] border border-[#004B36] text-sm font-semibold hover:bg-[#004B36] hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               Make a Direct Donation
             </Link>
